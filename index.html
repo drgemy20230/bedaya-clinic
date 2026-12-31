@@ -165,6 +165,16 @@
       .row > input, .row > select, .row > button { flex: 1 1 100%; width: 100% !important; }
       .q-card-actions > button, .q-card-actions > a { flex: 1 1 auto; }
     }
+
+    /* layout polish */
+    .kpi-card { height: auto !important; min-height: 92px; justify-content: center; line-height: 1.4; }
+    .kpi-grid-3, .kpi-grid-5 { margin: 12px 0; align-items: stretch; }
+    .tab-panel.active > * + * { margin-top: 12px; }
+    #postForm { align-items: flex-end; gap: 10px; }
+    #postForm .f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); flex: 1 1 140px; }
+    #postForm .f > * { width: 100% !important; }
+    #postForm .f.wide { flex: 2 1 220px; }
+    #postBtn { min-width: 110px; }
   </style>
 </head>
 <body>
@@ -388,14 +398,14 @@
         <div class="card">
           <div class="card-top"><h3>💵 ترحيل حركة خزينة</h3></div>
           <form id="postForm" class="row">
-            <select id="dirInput"><option value="in">وارد</option><option value="out">منصرف</option></select>
-            <select id="catInput"><option value="single_session">جلسة فردية</option><option value="assessment">تقييم</option><option value="supplies">مستلزمات</option><option value="expense">مصروف</option><option value="other">أخرى</option></select>
-            <select id="methodInput"><option value="cash">نقدي</option><option value="instapay">إنستاباي (InstaPay)</option><option value="vodafone">فودافون كاش</option></select>
-            <input id="dateInput" type="date" />
-            <input id="refInput" type="text" placeholder="CASH-..." style="width:150px;" />
-            <input id="patientInput" type="text" list="patientsList" placeholder="المريض" style="width:170px;" />
-            <input id="amountInput" type="number" step="0.01" min="0.01" max="1000000" value="100" required style="width:110px;" />
-            <input id="descInput" type="text" value="جلسة / إيراد" required style="flex:1; min-width:180px;" />
+            <label class="f">الاتجاه<select id="dirInput"><option value="in">وارد</option><option value="out">منصرف</option></select></label>
+            <label class="f">التصنيف<select id="catInput"><option value="single_session">جلسة فردية</option><option value="assessment">تقييم</option><option value="supplies">مستلزمات</option><option value="expense">مصروف</option><option value="other">أخرى</option></select></label>
+            <label class="f">الوسيلة<select id="methodInput"><option value="cash">نقدي</option><option value="instapay">إنستاباي (InstaPay)</option><option value="vodafone">فودافون كاش</option></select></label>
+            <label class="f">التاريخ<input id="dateInput" type="date" /></label>
+            <label class="f">الكود<input id="refInput" type="text" placeholder="CASH-..." style="width:150px;" /></label>
+            <label class="f">المريض<input id="patientInput" type="text" list="patientsList" placeholder="المريض" style="width:170px;" /></label>
+            <label class="f">المبلغ<input id="amountInput" type="number" step="0.01" min="0.01" max="1000000" value="" placeholder="0" required style="width:110px;" /></label>
+            <label class="f wide">الوصف<input id="descInput" type="text" value="جلسة / إيراد" required style="flex:1; min-width:180px;" /></label>
             <button id="postBtn" type="submit">ترحيل</button>
           </form>
         </div>
