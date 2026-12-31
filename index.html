@@ -4,31 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مركز بداية للعلاج الطبيعي والتأهيل — V13.1</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #eef2f3;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --navy: #0f2537;
-      --navy-2: #16334a;
+      --surface-soft: #f5f7f8;
+      --slate: #334155;
+      --slate-light: #64748b;
+      --forest: #0d2b2a;
+      --forest-2: #13403d;
       --teal: #0f766e;
-      --teal-soft: #f0fdfa;
+      --teal-soft: #ecfdf5;
+      --sage: #6b8e7e;
       --gold: #c8a048;
-      --gold-soft: #fef3c7;
+      --gold-dark: #a6802d;
+      --gold-soft: #fef6e0;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #d8e0e2;
       --in: #15803d; --in-bg: #dcfce7;
       --out: #b91c1c; --out-bg: #fee2e2;
       --warn: #b45309; --warn-bg: #fef3c7;
-      --blue: #1d4ed8; --blue-bg: #dbeafe;
+      --blue: #0f766e; --blue-bg: #ccfbf1;
       --wa: #16a34a;
       --radius: 14px;
-      --shadow: 0 2px 10px rgba(15, 37, 55, 0.05);
-      --shadow-lg: 0 12px 32px rgba(15, 37, 55, 0.14);
+      --shadow: 0 2px 12px rgba(13, 43, 42, 0.06);
+      --shadow-lg: 0 14px 36px rgba(13, 43, 42, 0.16);
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; font-family: 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
@@ -37,70 +42,73 @@
     .kpi-val, td { font-variant-numeric: tabular-nums; }
 
     /* Login */
-    .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at top right, #16334a 0%, #0f2537 55%, #091824 100%); }
-    .login-card { width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 32px 28px; box-shadow: var(--shadow-lg); border-top: 4px solid var(--gold); }
+    .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at top right, #164e4a 0%, #0d2b2a 55%, #071918 100%); }
+    .login-card { width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 34px 28px; box-shadow: var(--shadow-lg); border-top: 4px solid var(--gold); }
     .login-brand { text-align: center; margin-bottom: 24px; }
-    .login-logo { width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 16px; background: linear-gradient(135deg, var(--navy), var(--teal)); color: var(--gold-soft); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; }
-    .login-brand h1 { margin: 0; font-size: 22px; font-weight: 900; color: var(--navy); }
+    .login-logo { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 18px; background: linear-gradient(135deg, var(--forest), var(--teal)); color: var(--gold-soft); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; }
+    .login-brand h1 { margin: 0; font-size: 22px; font-weight: 900; color: var(--forest); }
     .login-brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; }
     .login-form { display: grid; gap: 14px; }
     .field-grp { display: grid; gap: 5px; }
-    .field-grp label { font-size: 13px; font-weight: 700; color: #334155; }
+    .field-grp label { font-size: 13px; font-weight: 700; color: var(--slate); }
 
     /* Header */
-    .app-header { background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 12px 20px; border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 14px rgba(15, 37, 55, 0.16); }
+    .app-header { background: linear-gradient(90deg, var(--forest) 0%, var(--forest-2) 100%); color: #fff; padding: 12px 20px; border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(13, 43, 42, 0.2); }
     .header-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand-box { display: flex; align-items: center; gap: 12px; }
-    .brand-icon { width: 40px; height: 40px; border-radius: 11px; background: rgba(200, 160, 72, 0.18); border: 1px solid rgba(200, 160, 72, 0.45); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .brand-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(200, 160, 72, 0.16); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 20px; }
     .brand-text h2 { margin: 0; font-size: 18px; font-weight: 900; color: #fff; }
     .brand-meta { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 12px; color: #cbd5e1; }
-    .role-pill { background: rgba(255,255,255,0.14); color: var(--gold-soft); padding: 1px 10px; border-radius: 999px; font-weight: 800; font-size: 11px; }
+    .role-pill { background: rgba(200, 160, 72, 0.22); border: 1px solid rgba(200, 160, 72, 0.45); color: var(--gold-soft); padding: 1px 10px; border-radius: 999px; font-weight: 800; font-size: 11px; }
     .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .header-date { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; height: 36px; padding: 0 10px; border-radius: 9px; font-family: inherit; font-weight: 700; }
+    .header-date { background: rgba(255,255,255,0.1); border: 1px solid rgba(200, 160, 72, 0.35); color: #fff; height: 36px; padding: 0 10px; border-radius: 9px; font-family: inherit; font-weight: 700; }
 
     .pulse-wrap, .tabs-wrap, .main-wrap { max-width: 1320px; margin: 14px auto 0; padding: 0 16px; }
     .main-wrap { margin-bottom: 40px; display: grid; gap: 16px; }
     .pulse-bar, .tabs, .seg-bar { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .pulse-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pulse-title { font-weight: 800; color: var(--forest); font-size: 13.5px; }
     .p-chip { padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
-    .p-total { background: #e0f2fe; color: #0369a1; }
+    .p-total { background: #e2e8f0; color: var(--slate); }
     .p-done { background: var(--in-bg); color: var(--in); }
     .p-wait { background: var(--warn-bg); color: var(--warn); }
-    .p-active { background: var(--blue-bg); color: var(--blue); }
+    .p-active { background: var(--blue-bg); color: var(--teal); }
     .p-cancel { background: var(--out-bg); color: var(--out); }
-    .p-cash { background: #fef9c3; color: #854d0e; }
+    .p-cash { background: var(--gold-soft); color: #854d0e; border: 1px solid rgba(200, 160, 72, 0.45); }
 
-    .tab-btn { background: transparent; color: #334155; border: none; height: 38px; padding: 0 15px; border-radius: 999px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
-    .tab-btn.active { background: var(--teal); color: #fff; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25); }
+    .tab-btn { background: transparent; color: var(--slate); border: none; height: 38px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: all 0.18s ease; }
+    .tab-btn:hover { background: #eef2f3; }
+    .tab-btn.active { background: linear-gradient(135deg, var(--teal), var(--forest-2)); color: #fff; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28); }
     .tab-panel { display: none; gap: 16px; }
     .tab-panel.active { display: grid; }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
     .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .card-top h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy); }
+    .card-top h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--forest); }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .kpi-grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-    .kpi-card { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
-    .kpi-card.highlight { border-color: var(--teal); background: var(--teal-soft); }
-    .kpi-val { font-size: 26px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+    .kpi-card { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); }
+    .kpi-card.highlight { border-color: var(--gold); background: linear-gradient(135deg, #f0fdfa 0%, #fefdf7 100%); }
+    .kpi-val { font-size: 26px; font-weight: 900; color: var(--forest); line-height: 1.1; }
     .in { color: var(--in) !important; }
     .out { color: var(--out) !important; }
 
-    .seg-group { display: inline-flex; background: #f1f5f9; padding: 4px; border-radius: 999px; gap: 4px; }
-    .seg-btn { border: none; background: transparent; color: #334155; height: 34px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-weight: 800; cursor: pointer; }
-    .seg-btn.active { background: var(--navy); color: #fff; }
+    .seg-group { display: inline-flex; background: #eef2f3; padding: 4px; border-radius: 999px; gap: 4px; }
+    .seg-btn { border: none; background: transparent; color: var(--slate); height: 34px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-weight: 800; cursor: pointer; }
+    .seg-btn.active { background: var(--forest); color: var(--gold-soft); }
 
     input, select, textarea, button { font-family: inherit; font-size: 13.5px; border-radius: 10px; }
     input, select, textarea { border: 1.5px solid var(--border); background: #fff; color: var(--text); padding: 0 12px; height: 40px; outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
+    textarea { padding: 10px 12px; height: auto; }
+    input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
     input:disabled, input[readonly] { background: #f1f5f9; color: #64748b; }
-    button { height: 40px; padding: 0 16px; border: none; background: var(--teal); color: #fff; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    button { height: 40px; padding: 0 16px; border: none; background: var(--teal); color: #fff; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: opacity 0.15s ease; }
+    button:hover { opacity: 0.92; }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
-    button.secondary { background: var(--navy); }
-    button.gold { background: var(--gold); color: var(--navy); font-weight: 800; }
+    button.secondary { background: var(--forest); }
+    button.gold { background: linear-gradient(135deg, var(--gold), #d9b45b); color: var(--forest); font-weight: 800; }
     button.wa { background: var(--wa); color: #fff; }
     button.danger { background: var(--out); }
     button.ghost { background: #e2e8f0; color: #1e293b; }
@@ -109,44 +117,42 @@
     .table-wrap { overflow-x: auto; max-height: 440px; border-radius: 10px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
     th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
-    th { background: #f8fafc; color: #475569; font-weight: 800; position: sticky; top: 0; z-index: 2; }
+    th { background: #f5f7f8; color: var(--forest); font-weight: 800; position: sticky; top: 0; z-index: 2; }
     .mono { font-family: ui-monospace, Consolas, monospace; font-size: 11px; direction: ltr; display: inline-block; color: var(--muted); }
     .pat-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-    .pat-link { font-weight: 800; color: var(--navy); background: none; border: none; height: auto; padding: 0; text-decoration: underline; cursor: pointer; font-size: 13.5px; }
+    .pat-link { font-weight: 800; color: var(--forest); background: none; border: none; height: auto; padding: 0; text-decoration: underline; cursor: pointer; font-size: 13.5px; }
     .badge { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; display: inline-block; }
     .badge-in { background: var(--in-bg); color: var(--in); }
     .badge-out { background: var(--out-bg); color: var(--out); }
-    .badge-rev { background: var(--warn-bg); color: var(--warn); }
-    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-rev { background: var(--gold-soft); color: #854d0e; }
+    .badge-blue { background: var(--blue-bg); color: var(--teal); }
     .msg { font-size: 13px; font-weight: 700; margin-top: 8px; }
     .divider { border: none; border-top: 1px dashed var(--border); margin: 16px 0; }
-    pre.out-box { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px; font-size: 12px; direction: ltr; text-align: left; max-height: 220px; overflow: auto; margin: 10px 0 0; }
 
-    /* Interactive Queue Cards (inspired by Apps Script clinical card) */
+    /* Interactive Queue Cards */
     .q-cards-grid { display: grid; gap: 12px; }
-    .q-card { background: #fff; border: 1.5px solid var(--border); border-inline-start: 5px solid var(--warn); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; box-shadow: var(--shadow); }
-    .q-card.st-in_session { border-inline-start-color: var(--blue); }
+    .q-card { background: #fff; border: 1.5px solid var(--border); border-inline-start: 5px solid var(--gold); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; box-shadow: var(--shadow); }
+    .q-card.st-in_session { border-inline-start-color: var(--teal); }
     .q-card.st-finished, .q-card.st-done { border-inline-start-color: var(--in); }
     .q-card.st-cancelled { border-inline-start-color: var(--out); opacity: 0.78; }
     .q-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
     .q-card-title { display: flex; align-items: center; gap: 10px; }
-    .q-num { width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 900; display: grid; place-items: center; }
+    .q-num { width: 32px; height: 32px; border-radius: 50%; background: var(--forest); color: var(--gold-soft); border: 1.5px solid var(--gold); font-weight: 900; display: grid; place-items: center; }
     .q-meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .q-warn-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800; }
+    .q-warn-banner { background: var(--gold-soft); border: 1px solid var(--gold); color: #78350f; padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800; }
     .q-plan-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .q-handover { background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; }
     .q-card-actions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 8px; border-top: 1px dashed var(--border); align-items: center; }
 
     dialog.bedaya-dialog { width: min(780px, 96vw); max-height: 90vh; border: 2px solid var(--gold); border-radius: 18px; padding: 0; overflow: auto; background: #fff; color: var(--text); box-shadow: var(--shadow-lg); }
-    dialog.bedaya-dialog::backdrop { background: rgba(15, 37, 55, 0.65); backdrop-filter: blur(2px); }
-    .dlg-head { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 2; }
+    dialog.bedaya-dialog::backdrop { background: rgba(13, 43, 42, 0.65); backdrop-filter: blur(2px); }
+    .dlg-head { background: var(--forest); color: #fff; padding: 14px 18px; border-bottom: 2px solid var(--gold); display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 2; }
     .dlg-body { padding: 18px; display: grid; gap: 14px; }
     .wf-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface-soft); margin-top: 8px; }
     .checks-grid { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; padding: 12px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; }
     .check-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; background: #fff; border: 1.5px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .check-chip input { height: auto; margin: 0; accent-color: var(--teal); }
 
-    .toast { position: fixed; bottom: 20px; left: 20px; z-index: 9999; background: var(--navy); color: #fff; border-right: 4px solid var(--gold); padding: 11px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 700; opacity: 0; transform: translateY(16px); pointer-events: none; transition: all 0.22s ease; }
+    .toast { position: fixed; bottom: 20px; left: 20px; z-index: 9999; background: var(--forest); color: #fff; border-right: 4px solid var(--gold); padding: 11px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 700; opacity: 0; transform: translateY(16px); pointer-events: none; transition: all 0.22s ease; box-shadow: var(--shadow-lg); }
     .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
@@ -285,11 +291,9 @@
                 <option value="finished">تم الانتهاء</option>
                 <option value="cancelled">ملغي</option>
               </select>
-              <button id="loadWorklistBtn" type="button" class="ghost sm" style="height:36px;">Worklist</button>
             </div>
           </div>
           <div id="queueCardsBox" class="q-cards-grid"></div>
-          <pre id="worklistOutput" class="out-box" style="display:none;"></pre>
         </div>
 
         <div id="singlePayCard" class="card">
@@ -317,10 +321,8 @@
             <input id="patNoPhoneReason" type="text" placeholder="سبب عدم وجود هاتف" style="width:190px;" />
             <input id="patDiagnosis" type="text" placeholder="التشخيص" style="min-width:160px; flex:1;" />
             <label class="row"><input id="patConfirmDup" type="checkbox" style="height:auto;" /> تأكيد التكرار</label>
-            <button id="checkDupBtn" type="button" class="secondary">فحص التكرار</button>
             <button id="createPatBtn" type="submit">حفظ المريض</button>
           </form>
-          <pre id="dupOutput" class="out-box" style="display:none;"></pre>
         </div>
 
         <div class="card">
@@ -395,7 +397,7 @@
     <div class="dlg-body">
       <div class="row" style="justify-content:space-between;">
         <div>
-          <div id="patFileName" style="font-size:18px; font-weight:900; color:var(--navy);">—</div>
+          <div id="patFileName" style="font-size:18px; font-weight:900; color:var(--forest);">—</div>
           <div id="patFileMeta" class="mono">—</div>
         </div>
         <div class="row">
@@ -442,21 +444,21 @@
       <div class="row">
         <button id="wfStartBtn" type="button" class="secondary" style="display:none;">2) بدء الجلسة</button>
         <button id="wfRecordBtn" type="button" style="display:none;">4) تسجيل وإنهاء الجلسة</button>
-        <button id="wfReviewBtn" type="button" class="ghost" style="display:none;">5) اعتماد مراجعة</button>
+        <button id="wfReviewBtn" type="button" class="gold" style="display:none;">5) اعتماد مراجعة</button>
       </div>
       <div id="wfItemsList"></div>
       <div id="wfMsg" class="msg"></div>
     </div>
   </dialog>
 
-  <!-- نافذة متابعة وتسليم الحالة (VAS + صوت) -->
+  <!-- نافذة متابعة وتسليم الحالة -->
   <dialog id="handoverModal" class="bedaya-dialog" aria-labelledby="handoverTitle">
     <div class="dlg-head">
       <h3 id="handoverTitle" style="margin:0;">📝 متابعة وتسليم الحالة</h3>
       <button type="button" id="closeHandover" class="ghost sm">✕</button>
     </div>
     <div class="dlg-body">
-      <div id="handoverPatientLabel" style="font-weight:800; color:var(--navy);">—</div>
+      <div id="handoverPatientLabel" style="font-weight:800; color:var(--forest);">—</div>
       <div class="row">
         <label>الاستجابة:
           <select id="hoStatus">
@@ -467,7 +469,6 @@
           </select>
         </label>
         <label>ألم VAS (0-10): <input id="hoVas" type="number" min="0" max="10" style="width:80px;" /></label>
-        <button type="button" id="hoVoiceBtn" class="ghost sm">🎤 صوت</button>
       </div>
       <textarea id="hoNote" rows="3" placeholder="رسالة التسليم للدكتور أو التمريض التالي..."></textarea>
       <button type="button" id="hoSaveBtn">💾 حفظ المتابعة</button>
@@ -492,7 +493,7 @@
     import {
       supabase, signInStaff, signOutStaff, getStaffProfile, fetchStaffList,
       postCash, fetchTransactions, fetchPatients, createPatient,
-      createPackage, payPackage, fetchWorklist, fetchQueue, addToQueue,
+      createPackage, payPackage, fetchQueue, addToQueue,
       queueWorkflow, fetchSessions, recordSession, paySingleSession,
       fetchMedicalReports, addSupportNote, newOperationId, getCairoDateString,
     } from './bedayaApi.js';
@@ -649,16 +650,21 @@
 
     async function readWorkflowModal(queueId) {
       document.getElementById('wfQueueId').value = queueId;
+      document.getElementById('wfMsg').textContent = '';
       const dlg = document.getElementById('sessionModal'); if (!dlg.open) dlg.showModal();
-      currentWorkflow = await queueWorkflow({ queueId, action: 'read', payload: {} });
-      const items = currentWorkflow?.items || [], allow = canCheckItems();
-      document.getElementById('wfItemsList').innerHTML = items.length
-        ? items.map((it, idx) => {
-            const done = Boolean(it.performed_by && it.performed_at);
-            const btn = allow ? `<button type="button" class="${done ? 'ghost' : 'secondary'} sm" data-wf-toggle="${done ? 'uncheck' : 'check'}" data-index="${idx}">${done ? 'إلغاء' : 'تأشير'}</button>` : '';
-            return `<div class="wf-item"><div><b>${idx + 1}. ${escapeHtml(it.item)}</b> <span class="badge ${done ? 'badge-in' : 'badge-rev'}">${done ? 'تم التنفيذ' : 'قيد الانتظار'}</span></div>${btn}</div>`;
-          }).join('')
-        : '<div class="mono">لا توجد بنود مجهزة بعد.</div>';
+      try {
+        currentWorkflow = await queueWorkflow({ queueId, action: 'read', payload: {} });
+        const items = currentWorkflow?.items || [], allow = canCheckItems();
+        document.getElementById('wfItemsList').innerHTML = items.length
+          ? items.map((it, idx) => {
+              const done = Boolean(it.performed_by && it.performed_at);
+              const btn = allow ? `<button type="button" class="${done ? 'ghost' : 'secondary'} sm" data-wf-toggle="${done ? 'uncheck' : 'check'}" data-index="${idx}">${done ? 'إلغاء' : 'تأشير'}</button>` : '';
+              return `<div class="wf-item"><div><b>${idx + 1}. ${escapeHtml(it.item)}</b> <span class="badge ${done ? 'badge-in' : 'badge-rev'}">${done ? 'تم التنفيذ' : 'قيد الانتظار'}</span></div>${btn}</div>`;
+            }).join('')
+          : '<div class="mono">لا توجد بنود مجهزة بعد.</div>';
+      } catch (err) {
+        document.getElementById('wfMsg').textContent = err?.message || 'تعذر قراءة بيانات الجلسة';
+      }
     }
 
     async function loadPatients() {
@@ -738,20 +744,104 @@
       activeQueueSegment = b.dataset.qSeg; document.querySelectorAll('.seg-btn').forEach((x) => x.classList.toggle('active', x === b)); renderQueueCards();
     }));
     document.getElementById('toggleQueueAddBtn').addEventListener('click', () => { const c = document.getElementById('queueAddCard'); c.hidden = !c.hidden; });
+
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      await signInStaff(document.getElementById('emailInput').value.trim(), document.getElementById('passwordInput').value);
-      document.getElementById('passwordInput').value = ''; await syncSession();
+      const errEl = document.getElementById('loginError');
+      const btn = document.getElementById('loginBtn');
+      errEl.textContent = '';
+      btn.disabled = true;
+      try {
+        await signInStaff(document.getElementById('emailInput').value.trim(), document.getElementById('passwordInput').value);
+        document.getElementById('passwordInput').value = '';
+        await syncSession();
+      } catch (_) {
+        errEl.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+      } finally {
+        btn.disabled = false;
+      }
     });
+
     document.getElementById('logoutBtn').addEventListener('click', async () => { await signOutStaff(); clearAllSessionUI(); await syncSession(); });
     document.getElementById('globalRefreshBtn').addEventListener('click', async () => { await loadPatients(); await Promise.all([loadQueue(), loadSessions(), isAdminRole() ? loadLedger() : Promise.resolve()]); showToast('✅ تم التحديث'); });
     document.getElementById('rtBellBtn').addEventListener('click', () => { const d = document.getElementById('rtAlertsDialog'); if (!d.open) d.showModal(); });
     document.getElementById('closeAlertsDialog').addEventListener('click', () => document.getElementById('rtAlertsDialog').close());
     document.getElementById('clearAlertsBtn').addEventListener('click', () => { unreadAlerts = 0; const b = document.getElementById('rtBellBadge'); if (b) b.classList.add('hidden-role'); document.getElementById('rtAlertsList').innerHTML = '<div class="mono">تم التصفير.</div>'; });
 
-    document.addEventListener('click', (e) => {
+    // Workflow modal events
+    document.getElementById('wfReadBtn').addEventListener('click', () => {
+      const qid = document.getElementById('wfQueueId').value.trim();
+      if (qid) readWorkflowModal(qid);
+    });
+    document.getElementById('wfPrepareForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const qid = document.getElementById('wfQueueId').value.trim();
+      if (!qid) return;
+      const checked = [...document.querySelectorAll('#wfPresetItems input:checked')].map((x) => x.value);
+      const extra = document.getElementById('wfExtraItems').value.trim().split(/[,،]+/).map((x) => x.trim()).filter(Boolean);
+      try {
+        await queueWorkflow({
+          queueId: qid,
+          action: 'prepare',
+          payload: { session_type: document.getElementById('wfType').value, price: Number(document.getElementById('wfPrice').value || 0), items: [...checked, ...extra] },
+        });
+        showToast('✅ تم تجهيز الجلسة');
+        await readWorkflowModal(qid);
+        await loadQueue();
+      } catch (err) {
+        document.getElementById('wfMsg').textContent = err?.message || 'فشل تجهيز الجلسة';
+      }
+    });
+    document.getElementById('wfStartBtn').addEventListener('click', async () => {
+      const qid = document.getElementById('wfQueueId').value.trim();
+      if (!qid) return;
+      try {
+        await queueWorkflow({ queueId: qid, action: 'start', payload: {} });
+        showToast('▶️ تم بدء الجلسة');
+        await Promise.all([readWorkflowModal(qid), loadQueue()]);
+      } catch (err) {
+        document.getElementById('wfMsg').textContent = err?.message || 'تعذر بدء الجلسة';
+      }
+    });
+    document.getElementById('wfRecordBtn').addEventListener('click', async () => {
+      const qid = document.getElementById('wfQueueId').value.trim();
+      if (!qid || !confirm('تأكيد تسجيل وإنهاء الجلسة؟')) return;
+      try {
+        await recordSession({ op: currentSessionOpId, queueId: qid });
+        currentSessionOpId = newOperationId();
+        showToast('✅ تم تسجيل وإنهاء الجلسة');
+        document.getElementById('sessionModal').close();
+        await Promise.all([loadQueue(), loadSessions()]);
+      } catch (err) {
+        document.getElementById('wfMsg').textContent = err?.message || 'تعذر تسجيل الجلسة';
+      }
+    });
+    document.getElementById('wfReviewBtn').addEventListener('click', async () => {
+      const qid = document.getElementById('wfQueueId').value.trim();
+      if (!qid) return;
+      try {
+        await queueWorkflow({ queueId: qid, action: 'review', payload: {} });
+        showToast('✅ تم اعتماد المراجعة');
+        await readWorkflowModal(qid);
+      } catch (err) {
+        document.getElementById('wfMsg').textContent = err?.message || 'تعذر اعتماد المراجعة';
+      }
+    });
+
+    document.addEventListener('click', async (e) => {
       const f = e.target.closest('[data-open-file]'); if (f) return openPatientFile(f.dataset.openFile);
       const w = e.target.closest('[data-wf-open]'); if (w) return readWorkflowModal(w.dataset.wfOpen);
+      const t = e.target.closest('[data-wf-toggle]');
+      if (t) {
+        const qid = document.getElementById('wfQueueId').value.trim();
+        try {
+          await queueWorkflow({ queueId: qid, action: t.dataset.wfToggle, payload: { index: Number(t.dataset.index) } });
+          await readWorkflowModal(qid);
+        } catch (err) {
+          document.getElementById('wfMsg').textContent = err?.message || 'تعذر تحديث البند';
+        }
+        return;
+      }
       const h = e.target.closest('[data-ho-open]');
       if (h) {
         activeHandoverQueue = cachedQueue.find((x) => String(x.id) === h.dataset.hoOpen) || null;
@@ -821,7 +911,6 @@
     document.getElementById('qFilterDate').addEventListener('change', loadQueue);
     document.getElementById('sesFilterDate').addEventListener('change', loadSessions);
     document.getElementById('filterDate').addEventListener('change', loadLedger);
-    document.getElementById('loadWorklistBtn').addEventListener('click', async () => { const b = document.getElementById('worklistOutput'); b.style.display = 'block'; b.textContent = JSON.stringify(await fetchWorklist(), null, 2); });
 
     syncSession();
   </script>
