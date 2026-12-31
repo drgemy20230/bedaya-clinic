@@ -33,7 +33,8 @@
       --shadow-lg: 0 14px 36px rgba(13, 43, 42, 0.16);
     }
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    html, body { font-size: 14px; }
+    body { margin: 0; font-family: 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
     .hidden-role, [hidden] { display: none !important; }
     button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
     .kpi-val, td { font-variant-numeric: tabular-nums; }
@@ -61,19 +62,11 @@
     .header-date { background: rgba(255,255,255,0.1); border: 1px solid rgba(200, 160, 72, 0.35); color: #fff; height: 36px; padding: 0 10px; border-radius: 9px; font-family: inherit; font-weight: 700; }
     .booking-link { height: 36px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; background: rgba(200, 160, 72, 0.16); color: var(--gold-soft); border: 1.5px solid rgba(200, 160, 72, 0.65); }
     .booking-link:hover { background: var(--gold); color: var(--forest); }
+    .header-cash-pill { height: 36px; padding: 0 12px; border-radius: 10px; background: var(--gold-soft); color: #78350f; border: 1.5px solid var(--gold); font-weight: 800; font-size: 12.5px; display: inline-flex; align-items: center; gap: 5px; }
 
-    .pulse-wrap, .tabs-wrap, .main-wrap { max-width: 1320px; margin: 12px auto 0; padding: 0 14px; }
+    .tabs-wrap, .main-wrap { max-width: 1320px; margin: 12px auto 0; padding: 0 14px; }
     .main-wrap { margin-bottom: 40px; display: grid; gap: 14px; }
-    .pulse-bar, .tabs, .seg-bar { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .pulse-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .pulse-title { font-weight: 800; color: var(--forest); font-size: 13px; }
-    .p-chip { padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; border: 1px solid transparent; cursor: pointer; background: none; height: auto; }
-    .p-total { background: #e2e8f0; color: var(--slate); }
-    .p-done { background: var(--in-bg); color: var(--in); }
-    .p-wait { background: var(--warn-bg); color: var(--warn); }
-    .p-active { background: var(--blue-bg); color: var(--teal); }
-    .p-cancel { background: var(--out-bg); color: var(--out); }
-    .p-cash { background: var(--gold-soft); color: #854d0e; border-color: rgba(200, 160, 72, 0.55); cursor: default; }
+    .tabs, .seg-bar { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 
     .tabs { overflow-x: auto; flex-wrap: nowrap; }
     .tab-btn { background: transparent; color: var(--slate); border: none; height: 38px; padding: 0 15px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -87,11 +80,13 @@
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .kpi-grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    .kpi-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-    .kpi-card { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow); text-align: right; cursor: pointer; }
-    .kpi-card.active-filter { border-color: var(--gold); background: linear-gradient(135deg, #f0fdfa 0%, #fefdf7 100%); }
-    .kpi-card.static-kpi { cursor: default; }
-    .kpi-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .kpi-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .kpi-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow); text-align: right; cursor: pointer; color: var(--forest); transition: border-color 0.15s ease, background 0.15s ease; }
+    .kpi-card:hover { border-color: var(--teal); }
+    .kpi-card.active-filter { border-color: var(--gold); background: var(--gold-soft); color: #78350f; }
+    .kpi-card.active-in { border-color: var(--in); background: var(--in-bg); color: var(--in); }
+    .kpi-card.active-out { border-color: var(--out); background: var(--out-bg); color: var(--out); }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); font-weight: 700; }
     .kpi-val { font-size: 24px; font-weight: 900; color: var(--forest); line-height: 1.1; }
     .in { color: var(--in) !important; }
     .out { color: var(--out) !important; }
@@ -100,7 +95,7 @@
     .seg-btn { border: none; background: transparent; color: var(--slate); height: 34px; padding: 0 14px; border-radius: 999px; font-family: inherit; font-weight: 800; cursor: pointer; }
     .seg-btn.active { background: var(--forest); color: var(--gold-soft); }
 
-    input, select, textarea, button { font-family: inherit; font-size: 13px; border-radius: 10px; }
+    input, select, textarea, button { font-family: inherit; font-size: 13.5px; border-radius: 10px; }
     input, select, textarea { border: 1.5px solid var(--border); background: #fff; color: var(--text); padding: 0 11px; height: 40px; outline: none; }
     textarea { padding: 10px 12px; height: auto; }
     input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
@@ -118,7 +113,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
     th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
     th { background: #f5f7f8; color: var(--forest); font-weight: 800; position: sticky; top: 0; z-index: 2; }
-    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 11px; direction: ltr; display: inline-block; color: var(--muted); }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; direction: ltr; display: inline-block; color: var(--muted); }
     .pat-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
     .pat-link { font-weight: 800; color: var(--forest); background: none; border: none; height: auto; padding: 0; text-decoration: underline; cursor: pointer; font-size: 13.5px; }
     .badge { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; display: inline-block; }
@@ -131,7 +126,7 @@
 
     /* Daily Notes */
     .notes-box { border-inline-start: 4px solid var(--gold); background: linear-gradient(90deg, #fffdf6 0%, #ffffff 100%); }
-    .note-chip { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-size: 13px; }
+    .note-chip { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-size: 13px; }
 
     /* Queue Cards */
     .q-cards-grid { display: grid; gap: 10px; }
@@ -204,34 +199,19 @@
           </div>
         </div>
         <div class="header-actions">
+          <span id="pCashChip" class="header-cash-pill">الخزينة: <b id="pCash">0 ج</b></span>
           <input id="globalDate" type="date" class="header-date" title="تاريخ العرض اليومي" />
           <button id="globalRefreshBtn" type="button" class="secondary" style="height:36px;">🔄 تحديث</button>
           <button id="rtBellBtn" type="button" class="secondary" style="height:36px;" title="التنبيهات اللحظية">🔔 <span id="rtBellBadge" class="role-pill hidden-role">0</span></button>
+          <button id="topV94Btn" type="button" class="gold sm" style="height:36px; padding:0 12px;" onclick="window.open('report.html', '_blank')">📋 التقييم</button>
           <a href="booking.html" target="_blank" class="booking-link">🌐 حجز أونلاين</a>
           <button id="logoutBtn" type="button" class="danger" style="height:36px;">خروج</button>
         </div>
       </div>
     </header>
 
-    <div class="pulse-wrap">
-      <div class="pulse-bar">
-        <div class="pulse-chips">
-          <span class="pulse-title">📊 نبض اليوم:</span>
-          <button type="button" class="p-chip p-total" data-pulse-status="all">حالات اليوم: <b id="pTotal">0</b></button>
-          <button type="button" class="p-chip p-done" data-pulse-status="finished">تمت: <b id="pDone">0</b></button>
-          <button type="button" class="p-chip p-wait" data-pulse-status="waiting">في الانتظار: <b id="pWait">0</b></button>
-          <button type="button" class="p-chip p-active" data-pulse-status="in_session">جاري الجلسة: <b id="pActive">0</b></button>
-          <button type="button" class="p-chip p-cancel" data-pulse-status="cancelled">ملغي: <b id="pCancel">0</b></button>
-          <span id="pCashChip" class="p-chip p-cash">صافي الخزينة: <b id="pCash">0 ج</b></span>
-        </div>
-        <div class="row">
-          <button id="topV94Btn" type="button" class="gold sm" style="height:34px; padding:0 14px;" onclick="window.open('report.html', '_blank')">📋 شيت التقييم والريبورت الطبي</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="pulse-wrap">
-      <div class="card notes-box" style="padding:12px 16px;">
+    <div class="tabs-wrap">
+      <div class="card notes-box" style="padding:12px 16px; margin-bottom:10px;">
         <div class="card-top" style="margin-bottom:8px;">
           <h3>📌 ملاحظات اليوم (تأخر دكتور / مكالمة مريض)</h3>
           <form id="dailyNoteForm" class="row" style="flex:1; justify-content:flex-end;">
@@ -241,9 +221,7 @@
         </div>
         <div id="dailyNotesList" class="row" style="gap:6px;"></div>
       </div>
-    </div>
 
-    <div class="tabs-wrap">
       <nav id="tabsBar" class="tabs">
         <button type="button" class="tab-btn active" data-tab="queueTab">🩺 الطابور والجلسات</button>
         <button type="button" class="tab-btn" data-tab="patientsTab">📁 ملفات المرضى والباقات</button>
@@ -376,9 +354,9 @@
 
       <section id="treasuryTab" class="tab-panel">
         <div class="kpi-grid-3">
-          <div class="kpi-card static-kpi"><div>وارد اليوم</div><div id="sumIn" class="kpi-val in">0.00</div></div>
-          <div class="kpi-card static-kpi"><div>مصروفات / عكس اليوم</div><div id="sumOut" class="kpi-val out">0.00</div></div>
-          <div class="kpi-card static-kpi active-filter"><div>صافي التقفيل اليومي</div><div id="sumNet" class="kpi-val">0.00</div><div class="kpi-sub" id="closingSummarySub">جلسات مسجلة: 0 | الغياب لا يُخصم</div></div>
+          <button type="button" class="kpi-card" data-tx-filter="in"><div>وارد اليوم</div><div id="sumIn" class="kpi-val in">0.00</div><div class="kpi-sub">عرض الوارد فقط</div></button>
+          <button type="button" class="kpi-card" data-tx-filter="out"><div>مصروفات / عكس اليوم</div><div id="sumOut" class="kpi-val out">0.00</div><div class="kpi-sub">عرض المنصرف فقط</div></button>
+          <button type="button" class="kpi-card active-filter" data-tx-filter="all"><div>صافي التقفيل اليومي</div><div id="sumNet" class="kpi-val">0.00</div><div class="kpi-sub" id="closingSummarySub">جلسات مسجلة: 0 | الغياب لا يُخصم</div></button>
         </div>
         <div class="card">
           <div class="card-top"><h3>💵 ترحيل حركة خزينة</h3></div>
@@ -550,7 +528,7 @@
 
     let cachedQueue = [], cachedSessions = [], cachedRows = [], staffMap = new Map();
     let patientMap = new Map(), patientPhoneMap = new Map(), patientMetaMap = new Map();
-    let activeQueueSegment = 'all', currentUser = null, currentProfile = null, currentWorkflow = null;
+    let activeQueueSegment = 'all', activeTxFilter = 'all', currentUser = null, currentProfile = null, currentWorkflow = null;
     let patFileReqSeq = 0, toastTimer = null, bedayaChannel = null, unreadAlerts = 0;
     let currentPostOpId = newOperationId(), currentPkgPayOpId = newOperationId(), currentSinglePayOpId = newOperationId(), currentSessionOpId = newOperationId();
     let activeHandoverQueue = null;
@@ -698,12 +676,6 @@
       document.getElementById('qKpiDone').textContent = segRows.filter((q) => q.state === 'finished' || q.state === 'done').length;
       document.getElementById('qKpiCancel').textContent = segRows.filter((q) => q.state === 'cancelled').length;
 
-      document.getElementById('pTotal').textContent = cachedQueue.length;
-      document.getElementById('pDone').textContent = cachedQueue.filter((q) => q.state === 'finished' || q.state === 'done').length;
-      document.getElementById('pWait').textContent = cachedQueue.filter((q) => q.state === 'waiting').length;
-      document.getElementById('pActive').textContent = cachedQueue.filter((q) => q.state === 'in_session').length;
-      document.getElementById('pCancel').textContent = cachedQueue.filter((q) => q.state === 'cancelled').length;
-
       const filtered = segRows.filter((q) => statusFilter === 'all' || q.state === statusFilter);
       const box = document.getElementById('queueCardsBox');
       if (!filtered.length) { box.innerHTML = '<div class="mono" style="text-align:center; padding:20px;">لا توجد حالات</div>'; return; }
@@ -752,7 +724,7 @@
         if (!q.doctor_id) return;
         counts.set(q.doctor_id, (counts.get(q.doctor_id) || 0) + 1);
       });
-      const docRows = [...staffMap.entries()].filter(([id]) => counts.has(id) || true).slice(0, 25);
+      const docRows = [...staffMap.entries()].slice(0, 25);
       document.getElementById('doctorsLoadBody').innerHTML = docRows.length
         ? docRows.map(([id, name]) => `<tr><td>${escapeHtml(name)}</td><td>طبيب / فريق</td><td><b>${counts.get(id) || 0}</b></td></tr>`).join('')
         : '<tr><td colspan="3" style="text-align:center;">لا توجد بيانات</td></tr>';
@@ -815,6 +787,18 @@
       if (sub) sub.textContent = `جلسات مسجلة: ${recordedCount} | الغياب لا يُخصم`;
     }
 
+    function renderLedgerTable() {
+      const rows = cachedRows.filter((r) => activeTxFilter === 'all' ? true : r.direction === activeTxFilter);
+      document.querySelectorAll('[data-tx-filter]').forEach((btn) => {
+        const f = btn.dataset.txFilter;
+        btn.classList.remove('active-filter', 'active-in', 'active-out');
+        if (f === activeTxFilter) btn.classList.add(f === 'in' ? 'active-in' : f === 'out' ? 'active-out' : 'active-filter');
+      });
+      document.getElementById('txBody').innerHTML = rows.length ? rows.map((r) => `
+        <tr><td>${escapeHtml(r.booked_on)}</td><td><span class="badge ${r.direction === 'in' ? 'badge-in' : 'badge-out'}">${r.direction === 'in' ? 'وارد' : 'منصرف'}</span></td><td><b>${fmtMoney(r.amount)}</b></td><td>${escapeHtml(tr(r.method))}</td><td>${escapeHtml(r.category || '')}</td><td>${escapeHtml(r.description || '')}</td><td>—</td></tr>
+      `).join('') : '<tr><td colspan="7" style="text-align:center;">لا توجد حركات</td></tr>';
+    }
+
     async function loadLedger() {
       if (!currentUser || !isAdminRole()) return;
       const d = document.getElementById('filterDate').value || todayStr;
@@ -822,11 +806,11 @@
       const sumIn = cachedRows.filter((r) => r.direction === 'in').reduce((s, r) => s + Number(r.amount || 0), 0);
       const sumOut = cachedRows.filter((r) => r.direction === 'out').reduce((s, r) => s + Number(r.amount || 0), 0);
       const net = sumIn - sumOut;
-      document.getElementById('sumIn').textContent = fmtMoney(sumIn); document.getElementById('sumOut').textContent = fmtMoney(sumOut);
-      document.getElementById('sumNet').textContent = fmtMoney(net); document.getElementById('pCash').textContent = `${fmtMoney(net)} ج`;
-      document.getElementById('txBody').innerHTML = cachedRows.length ? cachedRows.map((r) => `
-        <tr><td>${escapeHtml(r.booked_on)}</td><td><span class="badge ${r.direction === 'in' ? 'badge-in' : 'badge-out'}">${r.direction === 'in' ? 'وارد' : 'منصرف'}</span></td><td><b>${fmtMoney(r.amount)}</b></td><td>${escapeHtml(tr(r.method))}</td><td>${escapeHtml(r.category || '')}</td><td>${escapeHtml(r.description || '')}</td><td>—</td></tr>
-      `).join('') : '<tr><td colspan="7" style="text-align:center;">لا توجد حركات</td></tr>';
+      document.getElementById('sumIn').textContent = fmtMoney(sumIn);
+      document.getElementById('sumOut').textContent = fmtMoney(sumOut);
+      document.getElementById('sumNet').textContent = fmtMoney(net);
+      document.getElementById('pCash').textContent = `${fmtMoney(net)} ج`;
+      renderLedgerTable();
     }
 
     async function loadDoctors() {
@@ -874,10 +858,7 @@
       activeQueueSegment = b.dataset.qSeg; document.querySelectorAll('.seg-btn').forEach((x) => x.classList.toggle('active', x === b)); renderQueueCards();
     }));
     document.querySelectorAll('[data-kpi-status]').forEach((btn) => btn.addEventListener('click', () => syncStatusFilterUI(btn.dataset.kpiStatus, { scrollToList: true })));
-    document.querySelectorAll('[data-pulse-status]').forEach((btn) => btn.addEventListener('click', () => {
-      const qt = document.querySelector('[data-tab="queueTab"]'); if (qt && !qt.classList.contains('active')) qt.click();
-      syncStatusFilterUI(btn.dataset.pulseStatus, { scrollToList: true });
-    }));
+    document.querySelectorAll('[data-tx-filter]').forEach((btn) => btn.addEventListener('click', () => { activeTxFilter = btn.dataset.txFilter; renderLedgerTable(); }));
     document.getElementById('toggleQueueAddBtn').addEventListener('click', () => { const c = document.getElementById('queueAddCard'); c.hidden = !c.hidden; });
 
     document.getElementById('dailyNoteForm').addEventListener('submit', (e) => {
