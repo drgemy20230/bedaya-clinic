@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز موعد — مركز بداية للعلاج الطبيعي والتأهيل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #0f2942, #0e7c78); padding: 20px 12px; display: flex; align-items: center; justify-content: center; color: #12304a; }
+    .card { background: #fff; width: 100%; max-width: 500px; border-radius: 22px; overflow: hidden; box-shadow: 0 22px 48px rgba(0,0,0,.32); border-top: 5px solid #c59b27; }
+    .hero { background: linear-gradient(135deg, #14324d 0%, #0f5c59 100%); color: #fff; padding: 22px 20px; text-align: center; }
+    .title { margin: 0 0 6px; font-size: 1.3rem; font-weight: 800; }
+    .body-wrap { padding: 20px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px; font-size: 0.9rem; }
+    .btn { width: 100%; border: none; border-radius: 12px; padding: 12px; font-weight: 700; font-size: 0.95rem; cursor: pointer; color: #fff; margin-top: 6px; }
+    .btn-wa { background: #16a34a; }
+    .footer { text-align: center; margin-top: 16px; font-size: 0.78rem; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hero">
+      <h1 class="title">🏥 مركز بداية للعلاج الطبيعي والتأهيل</h1>
+      <p style="margin:0; font-size:0.85rem; color:#e2e8f0;">طلب حجز مبدئي — إبشواي، الفيوم</p>
+    </div>
+    <div class="body-wrap">
+      <div class="field"><label>الاسم ثلاثي *</label><input id="name" maxlength="120" placeholder="اكتب اسم المريض"></div>
+      <div class="field"><label>رقم الموبايل (واتساب) *</label><input id="phone" inputmode="tel" maxlength="16" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label>القسم المطلوب</label>
+        <select id="dept">
+          <option>علاج طبيعي كبار</option>
+          <option>تأهيل أطفال</option>
+          <option>جلسات إنديبا CT9 / أجهزة متخصصة</option>
+          <option>علاج الوذمة اللمفية / تجميل علاجي</option>
+        </select>
+      </div>
+      <div class="field"><label>اليوم المناسب</label><input type="date" id="prefDate"></div>
+      <div class="field"><label>المرحلة المناسبة</label>
+        <select id="prefSlot">
+          <option>المرحلة 1 — الصباحية (09:00 ص – 12:00 ظ)</option>
+          <option selected>المرحلة 2 — الظهيرة (12:00 ظ – 05:00 م)</option>
+          <option>المرحلة 3 — المسائية (05:00 م – 09:00 م)</option>
+        </select>
+      </div>
+      <div class="field"><label>ملاحظات</label><textarea id="notes" rows="2"></textarea></div>
+      <button class="btn btn-wa" onclick="sendDirectWA()">💬 إرسال طلب الحجز عبر واتساب السكرتيرة</button>
+      <div class="footer">📍 إبشواي - الفيوم | بجوار سيراميك أبو العوام أعلى النساجون الشرقيون<br>📞 01013448081</div>
+    </div>
+  </div>
+  <script>
+    const CLINIC_WA = '201013448081';
+    document.getElementById('prefDate').value = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    function sendDirectWA() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      if (name.length < 3) return alert('يرجى كتابة اسم المريض');
+      const txt = 'طلب حجز مبدئي (مركز بداية):\nالاسم: ' + name + '\nالموبايل: ' + phone + '\nالقسم: ' + document.getElementById('dept').value + '\nاليوم: ' + document.getElementById('prefDate').value + '\nالمرحلة: ' + document.getElementById('prefSlot').value + '\nملاحظات: ' + document.getElementById('notes').value.trim();
+      window.open('https://wa.me/' + CLINIC_WA + '?text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
+    }
+  </script>
+</body>
+</html>

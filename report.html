@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bedaya Clinical EBP Assessment, Plan &amp; Progress Report (V13.1)</title>
+  <style>
+    :root {
+      --top-offset: 65mm;
+      --bottom-margin: 28mm;
+      --side-margin: 12mm;
+      --font-scale: 1;
+      --header-lines-top: 45mm;
+
+      --ui-bg: #cbd5e1;
+      --ui-card: #ffffff;
+      --ui-dark: #1e293b;
+      --ui-darker: #0f172a;
+      --ui-gold: #c8a048;
+      --ui-gold-soft: #fef3c7;
+      --ui-terracotta: #a35a44;
+      --ui-teal: #0f766e;
+      --ui-teal-soft: #f0fdfa;
+      --ui-text: #0f172a;
+      --ui-muted: #475569;
+
+      --ink: #000000;
+      --ink-dark: #111827;
+      --ink-muted: #374151;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 12px 12px 40px;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      max-width: 1460px;
+      margin: 0 auto 12px;
+      background: var(--ui-dark);
+      color: #f8fafc;
+      border-radius: 14px;
+      border-bottom: 3px solid var(--ui-gold);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+      direction: rtl;
+    }
+
+    .top-bar-header {
+      padding: 11px 16px;
+      background: var(--ui-darker);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-title { display: flex; flex-direction: column; gap: 2px; }
+    .brand-title strong { font-size: 0.98rem; color: var(--ui-gold-soft); }
+    .brand-title small { font-size: 0.76rem; color: #94a3b8; }
+    .action-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .btn {
+      border: none; border-radius: 8px; padding: 8px 13px; font-family: inherit;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-save { background: var(--ui-teal); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-print { background: var(--ui-gold); color: #0f172a; }
+    .btn-undo { background: #475569; color: #fff; }
+    .btn-clear { background: var(--ui-terracotta); color: #fff; }
+    .btn-reset { background: #334155; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); }
+
+    .cal-strip {
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px 12px;
+      align-items: center;
+    }
+    .cal-box {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 8px; padding: 7px 10px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .cal-box-head { display: flex; justify-content: space-between; font-size: 0.76rem; color: #cbd5e1; font-weight: 600; }
+    .cal-val { color: #fde68a; font-weight: 700; direction: ltr; font-size: 0.77rem; }
+    .cal-box input[type="range"] { width: 100%; accent-color: var(--ui-gold); cursor: pointer; margin: 0; }
+
+    .toggles-strip {
+      padding: 9px 16px 11px;
+      border-top: 1px dashed rgba(255,255,255,0.12);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 16px; font-size: 0.8rem;
+    }
+    .toggles-group { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    .toggle-lbl { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: #f1f5f9; font-weight: 600; user-select: none; }
+    .toggle-lbl input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--ui-gold); cursor: pointer; }
+
+    .header-offset-inline {
+      display: none; align-items: center; gap: 7px;
+      background: rgba(200,160,72,0.14); border: 1px solid rgba(200,160,72,0.35);
+      padding: 3px 10px; border-radius: 8px; font-size: 0.76rem; color: #fef3c7;
+    }
+    .header-offset-inline.visible { display: inline-flex; }
+    .header-offset-inline input[type="range"] { width: 82px; accent-color: var(--ui-gold); }
+
+    .overflow-badge { padding: 5px 13px; border-radius: 999px; font-size: 0.77rem; font-weight: 700; }
+    .overflow-badge.safe { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+    .overflow-badge.warning { background: rgba(239,68,68,0.22); color: #fecaca; border: 1px solid rgba(239,68,68,0.65); }
+
+    .region-bar {
+      max-width: 1460px; margin: 0 auto 14px; background: #fff;
+      border-radius: 12px; border: 1px solid #cbd5e1; padding: 10px 14px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.08);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; direction: rtl;
+    }
+    .region-tabs { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .region-tab {
+      border: 1.5px solid #cbd5e1; background: #f8fafc; color: #1e293b;
+      border-radius: 999px; padding: 7px 13px; font-family: inherit;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
+    }
+    .region-tab:hover { border-color: var(--ui-teal); background: var(--ui-teal-soft); }
+    .region-tab.active { background: var(--ui-darker); color: #fef3c7; border-color: var(--ui-darker); }
+    .region-badge {
+      display: none; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+      background: var(--ui-teal); color: #fff; font-size: 0.72rem; font-weight: 800;
+      align-items: center; justify-content: center; direction: ltr;
+    }
+    .region-tab.active .region-badge { background: var(--ui-gold); color: #0f172a; }
+    .region-badge.has-count { display: inline-flex; }
+    .btn-clear-region {
+      border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c;
+      border-radius: 8px; padding: 6px 12px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+
+    .workspace {
+      max-width: 1460px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(380px, 1fr) 170mm; gap: 16px; align-items: start;
+    }
+    .builder-panel { display: flex; flex-direction: column; gap: 12px; direction: rtl; }
+
+    .card { background: #fff; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(15,23,42,0.06); overflow: hidden; }
+    .card-head { background: #f1f5f9; padding: 9px 14px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-head h3 { margin: 0; font-size: 0.9rem; font-weight: 800; color: var(--ui-darker); }
+    .card-head .sub { font-size: 0.75rem; color: var(--ui-muted); font-weight: 700; direction: ltr; }
+    .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+    .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 9px 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 10px; }
+
+    .inp-group { display: flex; flex-direction: column; gap: 4px; }
+    .inp-group label { font-size: 0.76rem; font-weight: 700; color: #334155; }
+    .inp-group input[type="text"], .inp-group select {
+      width: 100%; padding: 6px 9px; border: 1.2px solid #cbd5e1; border-radius: 7px;
+      font-family: inherit; font-size: 0.83rem; font-weight: 600; color: #0f172a; background: #fff; outline: none;
+    }
+    .inp-group input[type="text"]:focus, .inp-group select:focus { border-color: var(--ui-teal); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+    .ltr-input { direction: ltr; text-align: left; }
+
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; }
+    .chip-btn {
+      border: 1px dashed #94a3b8; background: #f8fafc; color: #1e293b; border-radius: 999px;
+      padding: 4px 10px; font-family: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--ui-teal); background: var(--ui-teal-soft); color: var(--ui-teal); }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+      border: 1.2px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-size: 0.78rem; font-weight: 600; cursor: pointer; user-select: none;
+    }
+    .chip:hover { border-color: var(--ui-teal); background: var(--ui-teal-soft); }
+    .chip input { margin: 0; width: 13px; height: 13px; accent-color: var(--ui-teal); cursor: pointer; }
+    .chip:has(input:checked) { background: var(--ui-teal); color: #fff; border-color: var(--ui-teal); }
+
+    .modalities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 6px; direction: ltr; }
+    .mod-row {
+      display: flex; align-items: center; gap: 7px; padding: 7px 10px;
+      border: 1.2px solid #e2e8f0; border-radius: 8px; background: #f8fafc;
+      font-size: 0.8rem; font-weight: 700; color: #0f172a; cursor: pointer; user-select: none; transition: all 0.12s ease;
+    }
+    .mod-row:hover { border-color: var(--ui-teal); background: var(--ui-teal-soft); }
+    .mod-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--ui-teal); margin: 0; cursor: pointer; }
+    .mod-row.active-row { border-color: var(--ui-teal); background: var(--ui-teal); color: #fff; }
+
+    .acc-group { border: 1.2px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #fff; }
+    .acc-head {
+      width: 100%; border: none; background: #f8fafc; padding: 9px 12px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: inherit; font-size: 0.84rem; font-weight: 800; color: #0f172a; direction: ltr; text-align: left;
+    }
+    .acc-head:hover { background: #f0fdfa; color: var(--ui-teal); }
+    .acc-head .acc-meta { display: inline-flex; align-items: center; gap: 7px; font-size: 0.75rem; }
+    .acc-count { background: var(--ui-teal); color: #fff; border-radius: 999px; padding: 1px 8px; font-size: 0.72rem; font-weight: 800; display: none; }
+    .acc-count.show { display: inline-block; }
+    .acc-arrow { transition: transform 0.18s ease; font-size: 0.85rem; color: #475569; }
+    .acc-group.open .acc-arrow { transform: rotate(180deg); }
+    .acc-body { display: none; padding: 10px 12px; border-top: 1px solid #e2e8f0; background: #fff; }
+    .acc-group.open .acc-body { display: block; }
+
+    .rom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 7px; direction: ltr; }
+    .rom-row { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1.2px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
+    .rom-row.active-row { border-color: var(--ui-teal); background: var(--ui-teal-soft); }
+    .rom-row label.m-name { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 700; color: #0f172a; cursor: pointer; flex: 1; min-width: 90px; }
+    .rom-row input[type="checkbox"] { width: 14px; height: 14px; accent-color: var(--ui-teal); margin: 0; }
+    .rom-row select { padding: 3px 5px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.76rem; font-weight: 700; background: #fff; }
+    .rom-row input.deg-inp { width: 52px; padding: 3px 5px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.77rem; font-weight: 700; text-align: center; }
+
+    .muscle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 7px; direction: ltr; }
+    .muscle-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; border: 1.2px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
+    .muscle-row.active-row { border-color: var(--ui-teal); background: var(--ui-teal-soft); }
+    .muscle-row label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.79rem; font-weight: 700; color: #0f172a; cursor: pointer; flex: 1; }
+    .muscle-row input[type="checkbox"] { width: 14px; height: 14px; accent-color: var(--ui-teal); margin: 0; }
+    .muscle-row select { width: 82px; padding: 3px 5px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.76rem; font-weight: 800; background: #fff; }
+
+    .tests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 7px; direction: ltr; }
+    .test-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; border: 1.2px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
+    .test-row.pos-row { border-color: #dc2626; background: #fef2f2; }
+    .test-row.neg-row { border-color: #0f766e; background: #f0fdfa; }
+    .test-name { font-size: 0.79rem; font-weight: 700; color: #0f172a; }
+    .tri-group { display: inline-flex; gap: 3px; }
+    .tri-btn { border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 5px; padding: 2px 7px; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
+    .tri-btn.active-pos { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .tri-btn.active-neg { background: #0f766e; color: #fff; border-color: #0f766e; }
+
+    .notes-editor-list { display: flex; flex-direction: column; gap: 6px; }
+    .note-edit-row { display: flex; align-items: center; gap: 6px; direction: ltr; }
+    .note-edit-row input { flex: 1; padding: 6px 9px; border: 1.2px solid #cbd5e1; border-radius: 7px; font-family: inherit; font-size: 0.82rem; font-weight: 600; }
+    .btn-del-note { border: none; background: #fee2e2; color: #dc2626; width: 28px; height: 28px; border-radius: 7px; font-weight: 800; font-size: 1rem; cursor: pointer; }
+    .btn-add-note { align-self: flex-start; border: 1.2px dashed var(--ui-teal); background: var(--ui-teal-soft); color: var(--ui-teal); padding: 5px 12px; border-radius: 8px; font-family: inherit; font-size: 0.79rem; font-weight: 700; cursor: pointer; }
+
+    .preview-column { position: sticky; top: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+    .output-mode-bar {
+      width: 170mm; max-width: 100%; display: flex; gap: 6px; background: #fff; padding: 5px; border-radius: 10px;
+      border: 1px solid #cbd5e1; box-shadow: 0 2px 8px rgba(15,23,42,0.08); direction: rtl;
+    }
+    .out-mode-btn {
+      flex: 1; border: none; background: transparent; padding: 7px 10px; border-radius: 7px;
+      font-family: inherit; font-size: 0.8rem; font-weight: 800; color: #334155; cursor: pointer;
+    }
+    .out-mode-btn.active { background: var(--ui-darker); color: #fef3c7; }
+
+    .preview-caption { width: 170mm; max-width: 100%; display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #334155; padding: 0 2px; direction: rtl; }
+    .sheet-scroll { width: 100%; overflow-x: auto; padding-bottom: 8px; display: flex; direction: ltr; justify-content: safe center; align-items: flex-start; }
+    .sheet {
+      width: 170mm; height: 235mm; background: #fff; position: relative; overflow: hidden;
+      box-shadow: 0 14px 36px rgba(15,23,42,0.28); border-radius: 4px; flex-shrink: 0; direction: ltr;
+    }
+
+    .guide-zone { position: absolute; inset: 0; pointer-events: none; z-index: 1; user-select: none; direction: rtl; }
+    .sheet.hide-guides .guide-zone { display: none !important; }
+    .guide-header {
+      position: absolute; top: 0; left: 0; right: 0; height: 42mm;
+      background: linear-gradient(135deg, #27272a 0%, #3f3f46 100%);
+      border-bottom-left-radius: 45% 8mm; border-bottom-right-radius: 18% 4mm;
+      padding: 4.5mm 6mm 5mm; display: flex; justify-content: space-between; align-items: center; color: #e4e4e7; opacity: 0.34;
+    }
+    .guide-logo-ar h1 { margin: 0; font-size: 19pt; line-height: 1; color: #d4af37; font-weight: 900; }
+    .guide-logo-ar p { margin: 2px 0 0; font-size: 7pt; color: #f4f4f5; font-weight: 600; }
+    .guide-docs { display: flex; gap: 5.5mm; text-align: center; }
+    .guide-doc h4 { margin: 0; font-size: 8.5pt; color: #e5c158; }
+    .guide-doc p { margin: 1.5px 0 0; font-size: 5.8pt; line-height: 1.3; color: #e4e4e7; }
+    .guide-arabic-lines {
+      position: absolute; top: 43mm; left: 8mm; right: 8mm; height: 21mm;
+      display: flex; flex-direction: column; justify-content: space-between; color: #52525b; font-size: 8.5pt; font-weight: 700; opacity: 0.42;
+    }
+    .guide-ar-row { display: flex; align-items: baseline; gap: 4px; }
+    .guide-dots { flex: 1; border-bottom: 1px dotted #71717a; height: 1px; }
+    .guide-safe-top { position: absolute; top: var(--top-offset); left: 0; right: 0; border-top: 1px dashed rgba(15,118,110,0.6); }
+    .guide-safe-top::after { content: "بداية منطقة الطباعة"; position: absolute; left: 3mm; top: -12px; font-size: 6.5pt; font-weight: 700; color: #0f766e; background: rgba(255,255,255,0.92); padding: 0 4px; }
+    .guide-safe-bottom { position: absolute; bottom: var(--bottom-margin); left: 0; right: 0; border-top: 1px dashed rgba(185,28,28,0.6); }
+    .guide-safe-bottom::after { content: "حد الأمان قبل الفوتر"; position: absolute; left: 3mm; bottom: 2px; font-size: 6.5pt; font-weight: 700; color: #b91c1c; background: rgba(255,255,255,0.92); padding: 0 4px; }
+    .guide-watermark { position: absolute; top: 56%; left: 50%; transform: translate(-50%, -50%); width: 82mm; height: 82mm; opacity: 0.08; }
+    .guide-footer-wrap { position: absolute; bottom: 0; left: 0; right: 0; height: var(--bottom-margin); display: flex; flex-direction: column; justify-content: flex-end; opacity: 0.38; }
+    .guide-slogan { text-align: left; padding: 0 8mm 1.5mm; font-size: 8.5pt; font-weight: 700; color: #27272a; }
+    .guide-footer-bar { height: 15.5mm; background: #a35a44; color: #fff; padding: 2mm 6mm; display: flex; justify-content: space-between; align-items: center; font-size: 6.6pt; font-weight: 700; }
+    .guide-phone { direction: ltr; font-size: 9.2pt; }
+
+    .top-lines-overlay { display: none; position: absolute; top: var(--header-lines-top); left: 0; right: 0; height: 15mm; z-index: 3; direction: rtl; font-size: 9pt; }
+    .top-lines-row { display: contents; }
+    .top-line-field { position: absolute; height: 6mm; transform: translateY(-75%); display: flex; align-items: baseline; }
+    .top-line-field span { display: none; }
+    .top-line-field input { width: 100%; border: none; border-bottom: 1px dashed rgba(15,118,110,0.45); outline: none; background: rgba(240,253,250,0.65); font-family: inherit; font-size: 1em; font-weight: 700; color: var(--ink); padding: 0; text-align: right; }
+    .top-line-field:has(#roshName) { left: 82mm; width: 63mm; top: 0; }
+    .top-line-field:has(#roshAddress) { left: 14mm; width: 54mm; top: 0; }
+    .top-line-field:has(#roshDiag) { left: 82mm; width: 58mm; top: 10mm; }
+    .top-line-field:has(#roshDate) { left: 13mm; width: 52mm; top: 10mm; }
+
+    .print-zone { position: absolute; top: var(--top-offset); bottom: var(--bottom-margin); left: var(--side-margin); right: var(--side-margin); z-index: 2; display: flex; flex-direction: column; justify-content: flex-start; gap: 2mm; min-width: 0; }
+    .report-body { font-family: Arial, Tahoma, sans-serif; font-size: calc(10.5pt * var(--font-scale)); line-height: 1.32; color: var(--ink); display: flex; flex-direction: column; gap: 1.6mm; overflow-wrap: anywhere; flex-shrink: 0; }
+    .p-title { text-align: center; font-size: 1.08em; font-weight: 800; text-transform: uppercase; padding-bottom: 1mm; border-bottom: 1.6px solid var(--ink); }
+    .p-dear { font-size: 0.94em; font-weight: 800; color: var(--ink); }
+    .p-opening { font-size: 0.89em; font-style: italic; font-weight: 600; color: var(--ink-dark); }
+    .p-meta-box { border: 1px solid var(--ink); border-radius: 3px; padding: 1mm 1.5mm; display: flex; flex-wrap: wrap; gap: .7mm 2mm; font-size: 0.9em; }
+    .p-meta-box strong { font-weight: 800; color: var(--ink); }
+    .p-kpi-3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+    .p-kpi-box { border: 1px solid var(--ink); border-radius: 3px; padding: 2px 5px; text-align: center; }
+    .p-kpi-box small { display: block; font-size: 0.76em; font-weight: 800; color: var(--ink-muted); text-transform: uppercase; }
+    .p-kpi-box strong { font-size: 0.95em; font-weight: 800; color: var(--ink); }
+    .p-sec { display: flex; flex-direction: column; gap: .7mm; flex-shrink: 0; }
+    .p-sec-head { font-size: 1em; font-weight: 800; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink-dark); padding-bottom: .5mm; }
+    .p-inline-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65mm 2.5mm; font-size: 1em; align-items: start; }
+    .p-item { display: inline; color: var(--ink-dark); overflow-wrap: anywhere; }
+    .p-item strong { font-weight: 800; color: var(--ink); }
+    .p-badge-pos { font-weight: 800; border: 1px solid #000; padding: 0 3px; border-radius: 2px; font-size: 0.86em; }
+    .p-badge-neg { font-weight: 700; font-size: 0.86em; }
+    .p-notes-ol { margin: 1px 0 0; padding-left: 4mm; font-size: 1em; display: flex; flex-direction: column; gap: 1.5px; }
+    .p-empty { text-align: center; padding: 18mm 6mm; color: #64748b; font-size: 0.92em; border: 1px dashed #cbd5e1; border-radius: 6px; direction: rtl; }
+    .p-signature { margin-top: 4px; padding-top: 2.5px; border-top: 1px solid var(--ink-dark); display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; flex-wrap: wrap; font-size: calc(7.4pt * var(--font-scale)); color: var(--ink-dark); flex-shrink: 0; }
+    .p-signature strong { font-weight: 800; color: var(--ink); }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(18px);
+      background: var(--ui-darker); color: var(--ui-gold-soft); border: 1px solid var(--ui-gold);
+      padding: 9px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: 0.22s; z-index: 999; direction: rtl;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; }
+    .profile-block { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px 10px; }
+    .profile-block-title { font-size: 0.74rem; font-weight: 800; color: var(--ui-teal); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+    .acc-toolbar { display: flex; gap: 6px; align-items: center; }
+    .btn-mini { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 7px; padding: 4px 9px; font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .btn-mini:hover { background: #f1f5f9; border-color: var(--ui-teal); color: var(--ui-teal); }
+
+    #sheet { display: none; }
+    #roshDuplex { position: static; width: 170mm; flex: 0 0 170mm; display: flex; flex-direction: column; gap: 6mm; }
+    #roshDuplex, #roshDuplex * { box-sizing: border-box; color: #000 !important; border-color: #000 !important; text-shadow: none !important; }
+    #roshDuplex .duplex-page { position: relative; width: 170mm; height: 235mm; background: white; overflow: hidden; direction: ltr; box-shadow: 0 4px 16px #0003; display: block; margin: 0; padding: 0; border: 0; }
+    #roshDuplex .duplex-content { position: absolute; top: var(--top-offset); bottom: var(--bottom-margin); left: max(12mm, var(--side-margin)); right: max(12mm, var(--side-margin)); display: flex; flex-direction: column; gap: 3mm; z-index: 2; }
+    #roshDuplex .duplex-back .duplex-content { top: 12mm; bottom: 12mm; }
+    #roshDuplex .report-body { font-size: calc(10.5pt * var(--font-scale)); line-height: 1.26; gap: 1.8mm; min-width: 0; flex-shrink: 0; }
+    #roshDuplex .p-title { font-size: 1.18em; border-bottom: 1.5pt solid black; padding-bottom: 2mm; }
+    #roshDuplex .p-sec { gap: .8mm; }
+    #roshDuplex .p-sec-head { font-size: 1em; font-weight: 800; padding-bottom: .6mm; border-bottom: .7pt solid black; }
+    #roshDuplex .p-inline-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8mm 3mm; }
+    #roshDuplex .duplex-back .p-inline-list { grid-template-columns: minmax(0,1fr); }
+    #roshDuplex .p-item { display: block; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    #roshDuplex .duplex-back .p-item { padding-bottom: .6mm; border-bottom: .35pt solid #000; }
+    #roshDuplex .p-meta-box { padding: 2mm; gap: 1mm 3mm; }
+    #roshDuplex .p-signature { margin-top: 2mm; font-size: 10pt; flex-shrink: 0; }
+    #roshDuplex .duplex-field { position: absolute; font: bold 10pt Arial,Tahoma,sans-serif; text-align: right; direction: rtl; overflow-wrap: anywhere; line-height: 1.05; z-index: 3; }
+    #roshDuplex .duplex-page.show-top-lines .top-lines-overlay { display: block; }
+    #roshDuplex .duplex-page.hide-guides .guide-zone { display: none; }
+    #roshDuplex .duplex-page.over-limit { outline: 2px solid #b91c1c; outline-offset: -2px; }
+    #roshDuplex .duplex-label { font: bold 12px Arial; direction: rtl; text-align: center; padding: 2mm; background: #e2e8f0; }
+    #roshDuplex.compact .report-body { gap: 1.8mm; line-height: 1.25; }
+    #roshDuplex.compact .p-sec { gap: .7mm; }
+    #roshDuplex.compact .p-inline-list { gap: .7mm 3mm; }
+    #roshDuplex.compact .p-meta-box { padding: 1mm; }
+    #roshDuplex.compact .duplex-content { gap: 1.5mm; }
+
+    @media (max-width: 1100px) { .workspace { grid-template-columns: 1fr; } .preview-column { position: static; } }
+    @media screen { #roshDuplex .duplex-field { visibility: hidden; } }
+    @page { size: 170mm 235mm; margin: 0; }
+    @media print {
+      html:has(#roshDuplex), body:has(#roshDuplex) { width: 170mm !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: #fff !important; overflow: visible !important; }
+      body:has(#roshDuplex) > :not(#roshDuplex) { display: none !important; }
+      #roshDuplex { position: static !important; display: block !important; width: 170mm; margin: 0; padding: 0; gap: 0; }
+      #roshDuplex .duplex-page { height: 234.8mm; box-shadow: none; outline: none; break-after: page; page-break-after: always; break-inside: avoid; }
+      #roshDuplex .duplex-page:last-child { break-after: auto; page-break-after: auto; }
+      #roshDuplex .duplex-label, #roshDuplex .top-lines-overlay, .guide-zone { display: none !important; }
+      #roshDuplex .duplex-field { visibility: visible !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="authOverlay" style="position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.85);display:none;align-items:center;justify-content:center;padding:16px" dir="rtl">
+  <form id="authForm" style="background:#fff;padding:24px;border-radius:12px;max-width:400px;width:100%;display:grid;gap:12px">
+    <h2 style="margin:0;">تسجيل دخول التقييم والتقارير — V13.1</h2>
+    <p style="margin:0;color:#475569;font-size:13px;">للمدير والطبيب فقط (نفس حساب Supabase).</p>
+    <input id="authEmail" type="email" placeholder="البريد الإلكتروني" required style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;">
+    <input id="authPass" type="password" placeholder="كلمة المرور" required style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;">
+    <button type="submit" id="authBtn" class="btn btn-save" style="justify-content:center;">دخول</button>
+    <div id="authMsg" style="font-size:13px;color:#b91c1c;font-weight:700;"></div>
+  </form>
+</div>
+
+<header class="top-bar no-print">
+  <div class="top-bar-header">
+    <div class="brand-title">
+      <strong>🏥 نظام التقييم والخطة العلاجية وتقرير الـ 17 × 23.5 cm الشامل — مركز بداية (V13.1)</strong>
+      <small id="staffBanner">جاري التحقق من الجلسة...</small>
+    </div>
+    <div class="action-btns">
+      <button type="button" id="saveSupabaseBtn" class="btn btn-save" onclick="saveToSupabase()">💾 حفظ في Supabase</button>
+      <button type="button" class="btn btn-wa" onclick="sendProgramWhatsApp()">📲 إرسال التمارين واتساب</button>
+      <button type="button" class="btn btn-print" onclick="printRoshta170()">🖨️ طباعة الروشتة (وجه وظهر)</button>
+      <button type="button" class="btn btn-undo" onclick="undoLastSelection()">↩️ تراجع</button>
+      <button type="button" class="btn btn-clear" onclick="clearAllAssessment()">🧹 تفريغ</button>
+      <button type="button" class="btn btn-reset" onclick="resetCalibration()">↺ ضبط المصنع</button>
+    </div>
+  </div>
+
+  <div class="cal-strip">
+    <div class="cal-box"><div class="cal-box-head"><span>الإزاحة العلوية (بعد الهيدر)</span><span id="valTop" class="cal-val">65 mm</span></div><input id="calTop" type="range" min="30" max="100" step="1" value="65" oninput="updateCalibration()"></div>
+    <div class="cal-box"><div class="cal-box-head"><span>هامش الأمان السفلي (قبل الفوتر)</span><span id="valBottom" class="cal-val">28 mm</span></div><input id="calBottom" type="range" min="15" max="45" step="1" value="28" oninput="updateCalibration()"></div>
+    <div class="cal-box"><div class="cal-box-head"><span>الهوامش الجانبية (يمين / يسار)</span><span id="valSide" class="cal-val">12 mm</span></div><input id="calSide" type="range" min="10" max="20" step="1" value="12" oninput="updateCalibration()"></div>
+    <div class="cal-box"><div class="cal-box-head"><span>حجم الخط العام</span><span id="valScale" class="cal-val">100%</span></div><input id="calScale" type="range" min="80" max="115" step="1" value="100" oninput="updateCalibration()"></div>
+  </div>
+
+  <div class="toggles-strip">
+    <div class="toggles-group">
+      <label class="toggle-lbl"><input id="toggleGuides" type="checkbox" checked onchange="updateCalibration()"><span>إظهار الدليل الاسترشادي للروشتة</span></label>
+      <label class="toggle-lbl"><input id="toggleTopLines" type="checkbox" checked onchange="updateCalibration()"><span>طباعة سطور الاسم والتشخيص والتاريخ</span></label>
+      <div id="headerLinesOffsetWrap" class="header-offset-inline">
+        <span>موقع السطور العلوية:</span>
+        <input id="calHeaderTop" type="range" min="35" max="58" step="1" value="45" oninput="updateCalibration()">
+        <strong id="valHeaderTop" style="direction:ltr;">45 mm</strong>
+      </div>
+    </div>
+    <div id="overflowIndicator" class="overflow-badge safe">✅ داخل المساحة الآمنة للروشتة</div>
+  </div>
+</header>
+
+<nav class="region-bar no-print">
+  <div id="regionTabs" class="region-tabs"></div>
+  <button type="button" class="btn-clear-region" onclick="clearCurrentRegion()">🗑️ تفريغ هذا القسم فقط</button>
+</nav>
+
+<div id="toast" class="toast no-print"></div>
+
+<div class="workspace">
+  <section class="builder-panel no-print">
+    <!-- ربط Supabase -->
+    <div class="card">
+      <div class="card-head"><h3>ربط ملف المريض (Supabase V13.1)</h3><span id="saveModeBadge" class="sub">Plan / Report</span></div>
+      <div class="card-body">
+        <div class="form-grid-3">
+          <div class="inp-group"><label>Patient ID</label><input id="sbPatientId" type="text" class="ltr-input" placeholder="PAT-..."></div>
+          <div class="inp-group"><label>Request ID (لتقديم تقرير)</label><input id="sbRequestId" type="text" class="ltr-input" placeholder="RREQ-... / AUTO-..."></div>
+          <div class="inp-group"><label>Plan ID (لتعديل خطة)</label><input id="sbPlanId" type="text" class="ltr-input" placeholder="فارغ لخطة جديدة"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-save" style="padding:6px 12px;" onclick="loadPatientFromSupabase()">تحميل ملف المريض وسجله</button>
+          <select id="sbHistorySelect" onchange="applySelectedHistory(this.value)" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;font-weight:700;">
+            <option value="">السجلات السابقة (خطط وتقارير)</option>
+          </select>
+          <span id="sbStatus" style="font-size:13px;font-weight:700;color:#0f766e;"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>أ. بيانات المريض وملخص الحالة</h3><span class="sub">Patient &amp; Case Summary</span></div>
+      <div class="card-body">
+        <div class="form-grid-3">
+          <div class="inp-group"><label>اسم المريض</label><input id="g_patientName" type="text" placeholder="اسم المريض..." oninput="syncTopLines('name', this.value)"></div>
+          <div class="inp-group"><label>رقم الموبايل</label><input id="g_phone" type="text" class="ltr-input" placeholder="01xxxxxxxxx"></div>
+          <div class="inp-group"><label>العنوان / السن</label><input id="g_addrAge" type="text" placeholder="إبشواي / 45 سنة" oninput="syncTopLines('addr', this.value)"></div>
+        </div>
+        <div class="form-grid-3">
+          <div class="inp-group"><label>الطبيب المحوِّل (Referred to / Dr.)</label><input id="g_refDr" type="text" class="ltr-input" placeholder="Dr. ..." oninput="renderPreview()"></div>
+          <div class="inp-group">
+            <label>الجهة المصابة (Side)</label>
+            <div class="chips-wrap" style="padding-top:3px;">
+              <label class="chip"><input type="radio" name="g_side" value="Right" onchange="renderPreview()">Right</label>
+              <label class="chip"><input type="radio" name="g_side" value="Left" onchange="renderPreview()">Left</label>
+              <label class="chip"><input type="radio" name="g_side" value="Bilateral" onchange="renderPreview()">Bilateral</label>
+            </div>
+          </div>
+          <div class="inp-group">
+            <label>الألم VAS / NPRS (Before / After)</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+              <input id="g_painRest" type="text" class="ltr-input" placeholder="Before /10" oninput="renderPreview()">
+              <input id="g_painAct" type="text" class="ltr-input" placeholder="After /10" oninput="renderPreview()">
+            </div>
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="inp-group">
+            <label>المرحلة / النوع (Stage)</label>
+            <div class="chips-wrap" id="g_stageGroup" style="padding-top:3px;">
+              <label class="chip"><input type="checkbox" value="Acute" onchange="renderPreview()">Acute</label>
+              <label class="chip"><input type="checkbox" value="Subacute" onchange="renderPreview()">Subacute</label>
+              <label class="chip"><input type="checkbox" value="Chronic" onchange="renderPreview()">Chronic</label>
+              <label class="chip"><input type="checkbox" value="Post-Op" onchange="renderPreview()">Post-Op</label>
+            </div>
+          </div>
+          <div class="inp-group"><label>عدد الجلسات (Sessions)</label><input id="g_sessions" type="text" class="ltr-input" placeholder="e.g. 12" oninput="renderPreview()"></div>
+          <div class="inp-group"><label>نسبة التحسن (Improvement %)</label><input id="g_improvement" type="text" class="ltr-input" placeholder="e.g. 75%" oninput="renderPreview()"></div>
+        </div>
+        <div class="inp-group">
+          <label>التشخيص (Diagnosis)</label>
+          <input id="g_diagnosis" type="text" class="ltr-input" placeholder="Type or select diagnosis..." oninput="syncTopLines('diag', this.value); renderPreview()">
+          <div id="diagChips" class="chips-wrap" style="margin-top:4px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>ب. التقييم السريري الشامل <span id="lblAssessRegion" style="color:var(--ui-teal);"></span></h3><span class="sub">ROM / MMT / Special Tests</span></div>
+      <div class="card-body">
+        <div class="acc-group" id="acc_profile">
+          <button type="button" class="acc-head" onclick="toggleAcc('acc_profile')">
+            <span>0. Clinical Profile, Flags &amp; Outcome Measures</span>
+            <span class="acc-meta"><span class="acc-count" id="cnt_profile">0</span><span class="acc-arrow">▾</span></span>
+          </button>
+          <div class="acc-body"><div id="profileContainer" class="profile-grid"></div></div>
+        </div>
+        <div class="acc-group open" id="acc_rom">
+          <button type="button" class="acc-head" onclick="toggleAcc('acc_rom')">
+            <span>1. Range of Motion (ROM — المدى الحركي)</span>
+            <span class="acc-meta"><span class="acc-count" id="cnt_rom">0</span><span class="acc-arrow">▾</span></span>
+          </button>
+          <div class="acc-body"><div id="romContainer" class="rom-grid"></div></div>
+        </div>
+        <div class="acc-group" id="acc_muscle">
+          <button type="button" class="acc-head" onclick="toggleAcc('acc_muscle')">
+            <span>2. Muscles &amp; MMT / Tone Grade (قوة العضلات)</span>
+            <span class="acc-meta"><span class="acc-count" id="cnt_muscle">0</span><span class="acc-arrow">▾</span></span>
+          </button>
+          <div class="acc-body"><div id="muscleContainer" class="muscle-grid"></div></div>
+        </div>
+        <div class="acc-group" id="acc_tests">
+          <button type="button" class="acc-head" onclick="toggleAcc('acc_tests')">
+            <span>3. Special Tests &amp; Clinical Signs (+ve / -ve)</span>
+            <span class="acc-meta"><span class="acc-count" id="cnt_tests">0</span><span class="acc-arrow">▾</span></span>
+          </button>
+          <div class="acc-body"><div id="testsContainer" class="tests-grid"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>ج. الخطة العلاجية الشاملة (EBP) <span id="lblExRegion" style="color:var(--ui-teal);"></span></h3><div class="acc-toolbar"><button type="button" class="btn-mini" onclick="toggleAllExAcc(true)">توسيع الكل</button><button type="button" class="btn-mini" onclick="toggleAllExAcc(false)">طي الكل</button></div></div>
+      <div class="card-body" id="exercisesContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>د. الأجهزة والوسائل المساعدة (مركز بداية)</h3>
+        <div class="acc-toolbar"><button type="button" class="btn-mini" onclick="clearModalitiesOnly()">🗑️ تفريغ الأجهزة</button></div>
+      </div>
+      <div class="card-body"><div id="modalitiesContainer" class="modalities-grid"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>هـ. الجرعة والملاحظات والتوصيات</h3><span class="sub">Dosage &amp; Recommendations</span></div>
+      <div class="card-body">
+        <div class="form-grid-2">
+          <div class="inp-group"><label>معدل الجلسات (Frequency)</label><input id="g_freq" type="text" class="ltr-input" placeholder="e.g. 3x / week" oninput="renderPreview()"></div>
+          <div class="inp-group"><label>المجموعات × التكرارات (Sets x Reps)</label><input id="g_setsReps" type="text" class="ltr-input" placeholder="e.g. 3 x 10-12" oninput="renderPreview()"></div>
+        </div>
+        <div id="notesEditorList" class="notes-editor-list"></div>
+        <button type="button" class="btn-add-note" onclick="addNoteRow()">+ إضافة سطر توصية</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="preview-column">
+    <div class="output-mode-bar no-print">
+      <button type="button" id="btnOutPlan" class="out-mode-btn active" onclick="setOutputMode('plan')">📋 تقييم وخطة علاجية (Assessment &amp; Plan)</button>
+      <button type="button" id="btnOutReport" class="out-mode-btn" onclick="setOutputMode('report')">🩺 تقرير للطبيب المحوِّل (Progress Report)</button>
+    </div>
+    <div class="preview-caption no-print">
+      <span>👁️ معاينة الروشتة — وجه وظهر (170 × 235 مم)</span>
+      <span id="previewSummaryCount">0 عناصر محددة</span>
+    </div>
+    <div class="sheet-scroll">
+      <main id="sheet" class="sheet">
+        <div class="guide-zone no-print">
+          <div class="guide-header">
+            <div class="guide-logo-ar"><h1>مركز بداية</h1><p>للعلاج الطبيعي وتنسيق القوام</p></div>
+            <div class="guide-docs">
+              <div class="guide-doc"><h4>د / محمد جمال</h4><p>أخصائي العلاج الطبيعي<br>جامعة القاهرة - مستشفى أبشواي المركزي</p></div>
+              <div class="guide-doc"><h4>دكتورة / رضا فكري</h4><p>أخصائية العلاج الطبيعي<br>جامعة القاهرة - مستشفى أبشواي المركزي</p></div>
+            </div>
+          </div>
+          <div class="guide-arabic-lines">
+            <div class="guide-ar-row"><span>الاسم :</span><span class="guide-dots"></span><span>العنوان :</span><span class="guide-dots"></span></div>
+            <div class="guide-ar-row"><span>التشخيص :</span><span class="guide-dots"></span><span>التاريخ :</span><span class="guide-dots" style="max-width:26mm;"></span><span>/ &nbsp;&nbsp; / &nbsp; ٢٠</span></div>
+          </div>
+          <div class="guide-safe-top"></div>
+          <div class="guide-safe-bottom"></div>
+          <div class="guide-footer-wrap">
+            <div class="guide-slogan">بداية رفيقك في رحلتك العلاجية</div>
+            <div class="guide-footer-bar"><span>📍 أبشواي - بجوار سيراميك أبو العوام - أعلى النساجون</span><span class="guide-phone">📞 01013448081</span></div>
+          </div>
+        </div>
+        <div class="top-lines-overlay">
+          <div class="top-lines-row">
+            <div class="top-line-field"><span>الاسم:</span><input id="roshName" type="text" placeholder="اسم المريض..." autocomplete="off"></div>
+            <div class="top-line-field"><span>العنوان:</span><input id="roshAddress" type="text" placeholder="العنوان..." autocomplete="off"></div>
+          </div>
+          <div class="top-lines-row">
+            <div class="top-line-field"><span>التشخيص:</span><input id="roshDiag" type="text" placeholder="التشخيص..." autocomplete="off"></div>
+            <div class="top-line-field"><span>التاريخ:</span><input id="roshDate" type="text" placeholder="DD / MM / YYYY" style="text-align:center; direction:ltr;" autocomplete="off"></div>
+          </div>
+        </div>
+        <section id="printZone" class="print-zone">
+          <div id="reportBody" class="report-body"></div>
+          <div class="p-signature">
+            <span><strong>Dr. Mohamed Gamal / Dr. Reda Fekry</strong> &mdash; Physical Therapy Specialist</span>
+            <span>Signature: ____________</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </aside>
+</div>
+
+<!-- جسر الربط مع bedayaApi.js -->
+<script type="module">
+  import {
+    supabase,
+    signInStaff,
+    getCurrentStaffProfile,
+    fetchPatients,
+    fetchTreatmentPlans,
+    saveTreatmentPlan,
+    fetchMedicalReports,
+    submitMedicalReport,
+  } from './bedayaApi.js';
+
+  window.bedayaBridge = {
+    supabase,
+    signInStaff,
+    getCurrentStaffProfile,
+    fetchPatients,
+    fetchTreatmentPlans,
+    saveTreatmentPlan,
+    fetchMedicalReports,
+    submitMedicalReport,
+  };
+  window.dispatchEvent(new Event('bedaya-bridge-ready'));
+</script>
+
+<script>
+  const MMT_GRADES = ['5/5', '4+/5', '4/5', '4-/5', '3+/5', '3/5', '3-/5', '2/5', '1/5', '0/5', 'Tight', 'Tender', 'Spastic G1+', 'Spastic G2'];
+  const BEDAYA_MODALITIES = [
+    'INDIBA TECAR', 'Focused Shockwave (ESWT)', 'ASTAR Laser (LLLT)', 'PEMF (Magnetic)',
+    'Therapeutic Ultrasound', 'TENS / IFC', 'NMES / FES', 'Shortwave Diathermy',
+    'Mechanical Traction', 'Lymphatic Drainage', 'CPM Machine', 'Kinesio Taping',
+    'Rigid Taping / Bracing', 'Dry Needling', 'Cupping', 'Hot Pack / Cryotherapy',
+    'Orthosis / AFO / Splint', 'Edema Control (Elev/Comp)', 'HEP (Home Program)'
+  ];
+
+  const PROFILE_SCHEMAS = {
+    ortho: [
+      { key: 'wb', title: 'Weight-Bearing Status', items: ['NWB', 'TTWB', 'PWB', 'WBAT', 'FWB'] },
+      { key: 'immob', title: 'Immobilization / Aid', items: ['None', 'Cast', 'Splint', 'Brace', 'Sling', 'Boot', 'Crutches / Cane'] },
+      { key: 'painType', title: 'Pain Type & 24h Pattern', items: ['Sharp', 'Dull', 'Burning', 'Aching', 'Morning Stiffness', 'Night Pain', 'Constant'] },
+      { key: 'symptoms', title: 'Associated Symptoms', items: ['Swelling', 'Locking', 'Giving Way', 'Clicking', 'Stiffness', 'Numbness / Tingling', 'Weakness'] },
+      { key: 'phase', title: 'Healing Phase & Prognosis', items: ['Acute / Inflammatory', 'Proliferation', 'Remodeling', 'Prognosis: Excellent', 'Prognosis: Good', 'Prognosis: Fair'] },
+      { key: 'redFlags', title: 'Red Flags Screened', items: ['No Red Flags', 'Fever / Infection', 'DVT Signs', 'Severe Night Pain', 'Progressive Neuro Deficit', 'Unexplained Weight Loss'] },
+      { key: 'outcomes', title: 'Outcome Measures (Baseline)', items: ['QuickDASH', 'SPADI', 'LEFS', 'KOOS', 'WOMAC', 'PSFS', 'Girth / Limb Length'] }
+    ],
+    spine: [
+      { key: 'posture', title: 'Posture & Gait', items: ['Forward Head', 'Rounded Shoulders', 'Increased Kyphosis', 'Increased Lordosis', 'Flat Back', 'Scoliosis', 'Lateral Shift', 'Pelvic Tilt', 'Antalgic Gait'] },
+      { key: 'repMov', title: 'Repeated Movements (McKenzie)', items: ['Flexion: Centralizes', 'Flexion: Peripheralizes', 'Extension: Centralizes', 'Extension: Peripheralizes', 'Side Glide: Centralizes'] },
+      { key: 'pain24', title: 'Pain Type & Radiation', items: ['Local Pain', 'Radiating to Arm', 'Radiating to Leg', 'Sharp', 'Burning / Tingling', 'Morning Stiffness', 'Night Pain'] },
+      { key: 'flags', title: 'Red & Yellow Flags', items: ['No Red Flags', 'Bladder / Bowel Change', 'Saddle Numbness', 'Drop Attacks / Dizziness', 'Fear-Avoidance (Yellow)', 'Catastrophizing (Yellow)'] },
+      { key: 'outcomes', title: 'Outcome Measures & Endurance', items: ['NDI (Neck)', 'ODI (Low Back)', 'PSFS', 'FABQ', 'DNF Endurance (sec)', 'Biering-Sorensen (sec)', 'Side Bridge (sec)'] }
+    ],
+    neuro: [
+      { key: 'cogSpeech', title: 'Consciousness, Speech & Perception', items: ['Alert (GCS 15/15)', 'Dysarthria', 'Expressive Aphasia', 'Receptive Aphasia', 'Neglect', 'Apraxia', 'Hemianopia', 'Swallowing Impaired'] },
+      { key: 'gaitType', title: 'Gait Pattern & Assistive Device', items: ['Hemiplegic', 'Ataxic', 'Parkinsonian', 'Steppage (Foot Drop)', 'Scissoring', 'Cane / Quad Cane', 'Walker', 'Wheelchair', 'AFO / Orthosis'] },
+      { key: 'neuroExam', title: 'Cranial Nerves, Sensation & Coord.', items: ['CN VII Facial Palsy', 'Impaired Light Touch/Pinprick', 'Impaired Proprioception', 'Dysmetria / Ataxia', 'Tremor', 'Hyperreflexia / Clonus'] },
+      { key: 'redFlags', title: 'Red Flags Screened', items: ['No Red Flags', 'Sudden Severe Headache', 'Rapid Deterioration', 'New Seizure', 'DVT Signs', 'Pressure Sore'] },
+      { key: 'outcomes', title: 'Outcome Measures', items: ['Barthel Index', 'Berg Balance (/56)', 'Modified Ashworth (MAS)', 'Fugl-Meyer', 'NIHSS / GCS', 'MoCA / MMSE', 'TUG / 10MWT / 6MWT', 'FAC Level'] }
+    ],
+    peds: [
+      { key: 'cpClass', title: 'CP Classification & GMFCS / MACS', items: ['Spastic', 'Dyskinetic', 'Ataxic', 'Hemiplegia', 'Diplegia', 'Quadriplegia', 'GMFCS I', 'GMFCS II', 'GMFCS III', 'GMFCS IV', 'GMFCS V', 'MACS I-III'] },
+      { key: 'obs', title: 'Observation & Gait Deviations', items: ['Head Lag', 'Scissoring', 'Windswept Hips', 'Equinus / Toe-Walking', 'Crouch Gait', 'Scoliosis', 'W-Sitting', 'Flat Feet'] },
+      { key: 'reflexes', title: 'Primitive Reflexes & Reactions', items: ['Moro Present', 'ATNR Present', 'STNR / TLR Present', 'Palmar Grasp Present', 'Head Righting Normal', 'Parachute Present', 'Equilibrium Delayed'] },
+      { key: 'redFlags', title: 'Precautions & Red Flags', items: ['No Red Flags', 'Atlantoaxial Instability (Down)', 'Hip Subluxation Risk', 'Uncontrolled Seizures', 'Developmental Regression'] },
+      { key: 'outcomes', title: 'Outcome Measures (Baseline)', items: ['GMFM-66 / 88 (%)', 'Pediatric Balance Scale', 'PEDI-CAT / WeeFIM', 'PDMS-2 / Bayley', 'COPM / GAS Goals', 'Hip Migration %'] }
+    ]
+  };
+
+  function getProfileSchemaKey(regionId) {
+    if (regionId === 'cervical' || regionId === 'lumbar') return 'spine';
+    if (regionId === 'neuro') return 'neuro';
+    if (regionId === 'peds') return 'peds';
+    return 'ortho';
+  }
+
+  const REGIONS = [
+    {
+      id: 'shoulder', nameEn: 'Shoulder', nameAr: 'الكتف',
+      diagnoses: ['Rotator Cuff Tendinopathy', 'Frozen Shoulder (Adhesive Capsulitis)', 'Post-Op Rotator Cuff Repair', 'Subacromial Impingement', 'Biceps Tendinopathy', 'AC Joint Sprain'],
+      rom: ['Flexion', 'Extension', 'Abduction', 'External Rotation', 'Internal Rotation'],
+      muscles: ['Supraspinatus', 'Infraspinatus', 'Subscapularis', 'Deltoid (Ant/Mid/Post)', 'Upper Trapezius', 'Lower/Mid Trapezius', 'Serratus Anterior', 'Pectoralis Minor', 'Biceps Brachii'],
+      tests: ["Neer's", 'Hawkins-Kennedy', 'Empty Can / Jobe', 'ER Lag Sign', 'Belly-Press / Lift-Off', 'Drop Arm', 'Apprehension', 'Sulcus Sign', "Speed's", "O'Brien's"],
+      exercises: {
+        '1. Patient Education & Load Management': ['Explain Diagnosis & Prognosis', 'Activity Modification & Overhead Pacing', 'Postural & Sleeping Ergonomics', 'Pain Neuroscience Education'],
+        '2. Manual Therapy & Mobilization': ['GH Inferior Glide (Abd)', 'GH Posterior Glide (Flex/IR)', 'GH Anterior Glide (ER)', 'Mulligan MWM for Elevation', 'Scapulothoracic Mobilization', 'Posterior Capsule MFR', 'Pec Minor & Subscapularis Release', 'Scar Mobilization (Post-Op)'],
+        '3. Stretching & ROM': ['Codman Pendulum', 'Wand / Cane Assisted ROM', 'Overhead Pulley', 'Wall Climb Finger-Ladder', 'Sleeper Stretch (Post. Capsule)', 'Cross-Body Adduction Stretch', 'Pectoralis Doorway Stretch', 'Latissimus Overhead Stretch'],
+        '4. Strengthening & Scapular Control': ['Isometric Rotator Cuff (4-Way)', 'Resisted ER/IR TheraBand (0°)', 'Resisted ER/IR TheraBand (90°)', 'Full Can (Scaption 30°)', 'Eccentric Supraspinatus Loading', 'Scapular Retraction', 'Serratus Punch / Wall Slides', 'Prone Y / T / W (Lower/Mid Trap)'],
+        '5. Proprioception & Return to Function': ['Closed-Chain Wall Ball Circles', 'Quadruped Weight-Shifts', 'Overhead Functional Reach', 'Plyometric / Return-to-Sport Prep', 'Daily Home Program (HEP)']
+      }
+    },
+    {
+      id: 'cervical', nameEn: 'Cervical', nameAr: 'الرقبة',
+      diagnoses: ['Cervical Disc Herniation (C5-C6/C6-C7)', 'Cervical Radiculopathy', 'Cervical Spondylosis', 'Mechanical Neck Pain', 'Upper Crossed Syndrome', 'Cervicogenic Headache'],
+      rom: ['Flexion', 'Extension', 'Rotation R', 'Rotation L', 'Side Bend R', 'Side Bend L'],
+      muscles: ['Deep Neck Flexors', 'Upper Trapezius', 'Levator Scapulae', 'Suboccipitals', 'Scalenes', 'SCM', 'Pectoralis Minor', 'Lower/Mid Trapezius'],
+      tests: ["Spurling's", 'Cervical Distraction', 'ULNT1 / ULTT-A (Median)', 'Shoulder Abd. Relief', 'Flexion-Rotation Test', 'CCFT (Deep Neck Flexor)', 'Sharp-Purser / Alar', 'Segmental PA Glide (C1-C7)'],
+      exercises: {
+        '1. Patient Education & Ergonomics': ['Workstation / Screen Ergonomics', 'Cervical Pillow & Sleeping Hygiene', 'Pain Neuroscience & Reassurance', 'Postural Awareness Training'],
+        '2. Manual Therapy & Neurodynamics': ['Maitland Central PA Glides (I-IV)', 'Maitland Unilateral PA Glides', 'Mulligan Cervical SNAGs', 'Manual / Mechanical Cervical Traction', 'Thoracic Mobilization (T1-T4 PA)', 'Suboccipital Release', 'Upper Trap & Levator MFR', 'Median / Ulnar Nerve Sliders'],
+        '3. Stretching & Flexibility': ['Upper Trapezius Static Stretch', 'Levator Scapulae Stretch (45°)', 'Suboccipital Axial Elongation', 'Pectoralis Minor/Major Corner Stretch', 'Anterior/Middle Scalenes Stretch', 'Thoracic Extension on Foam Roller'],
+        '4. Strengthening (Deep Neck & Scapular)': ['Deep Neck Flexors (Chin Tucks / CCF)', 'Deep Neck Flexor Endurance (10s hold)', 'Cervical Isometrics (4-Way)', 'Lower & Middle Trap (Prone Y/T/W)', 'Serratus Anterior (Wall Slides / Push-Up+)', 'Scapular Retraction with Band', 'Daily Home Stabilization (HEP)']
+      }
+    },
+    {
+      id: 'elbow_wrist', nameEn: 'Elbow & Wrist', nameAr: 'الكوع والرسغ',
+      diagnoses: ['Tennis Elbow (Lateral Epicondylitis)', "Golfer's Elbow (Medial Epicondylitis)", 'Carpal Tunnel Syndrome', 'Post-Fracture Stiff Elbow', 'De Quervain Tenosynovitis'],
+      rom: ['Elbow Flexion', 'Elbow Extension', 'Pronation', 'Supination', 'Wrist Flexion', 'Wrist Extension'],
+      muscles: ['Wrist Extensors (ECRB)', 'Wrist Flexors', 'Pronator Teres', 'Supinator', 'Biceps', 'Triceps', 'Grip Strength'],
+      tests: ["Cozen's", "Mill's", "Maudsley's", "Golfer's Elbow Test", 'Valgus / Varus Stress', "Phalen's", "Tinel's", 'Finkelstein Test'],
+      exercises: {
+        '1. Patient Education & Protection': ['Activity Modification & Load Pacing', 'Counterforce Brace / Splint Education', 'Ergonomic Mouse / Lifting Advice', 'Daily Home Program (HEP)'],
+        '2. Manual Therapy & Glides': ['Mulligan Lateral Glide MWM', 'Humeroulnar Distraction / AP Glide', 'Deep Friction Massage (ECRB)', 'Forearm Extensor/Flexor MFR', 'Radial / Median Nerve Gliding', 'Scar Mobilization'],
+        '3. Stretching & ROM': ['Elbow / Wrist AROM & AAROM', 'Wrist Extensor Stretch', 'Wrist Flexor Stretch', 'Pronator / Supinator Stretch'],
+        '4. Strengthening & Eccentric Loading': ['Isometric Wrist Extension (Pain Relief)', 'Eccentric Wrist Extensors (Tyler Twist)', 'Eccentric Dumbbell Wrist Extension', 'Eccentric Wrist Flexor Loading', 'Pronation / Supination Resistance', 'Putty / Hand Grip Strengthening']
+      }
+    },
+    {
+      id: 'lumbar', nameEn: 'Lumbar & SIJ', nameAr: 'القطنية والحوض',
+      diagnoses: ['Lumbar Disc Herniation (L4-L5/L5-S1)', 'Sciatica / Lumbar Radiculopathy', 'Mechanical Low Back Pain', 'SIJ Dysfunction', 'Lumbar Spinal Stenosis', 'Spondylolisthesis'],
+      rom: ['Flexion', 'Extension', 'Side Bending R/L', 'Rotation R/L'],
+      muscles: ['Transversus Abdominis (Core)', 'Lumbar Multifidus', 'Erector Spinae', 'Quadratus Lumborum (QL)', 'Gluteus Maximus', 'Gluteus Medius', 'Iliopsoas', 'Piriformis', 'Hamstrings'],
+      tests: ['SLR (Straight Leg Raise)', 'Crossed SLR', 'Slump Test', 'Femoral Nerve Stretch', "Kemp's Facet", 'Prone Instability', 'FABER / Patrick', 'SIJ Distraction', 'SIJ Thigh Thrust', 'SIJ Compression', "Gaenslen's", 'Sacral Thrust', 'Segmental PA (L1-S1)'],
+      exercises: {
+        '1. Education & Spine Hygiene': ['Stay Active & Graded Return', 'Pain Neuroscience Education', 'Hip Hinge & Safe Lifting Mechanics', 'Sitting / Driving Ergonomics'],
+        '2. Manual Therapy & Neurodynamics': ['Maitland Lumbar Central/Unilateral PA', 'Mulligan Lumbar SNAGs', 'McKenzie Repeated Extension / Side Glide', 'Sciatic / Femoral Nerve Flossing', 'Piriformis & QL Myofascial Release', 'Iliopsoas Release & SIJ MET', 'Manual / Mechanical Traction'],
+        '3. Targeted Stretching & Mobility': ['Piriformis Stretch (Figure-4)', 'Iliopsoas / Hip Flexor Stretch', 'Active Hamstrings 90/90 Stretch', 'Quadratus Lumborum (QL) Side Stretch', 'Single/Double Knee-to-Chest', 'Cat-Camel Mobility'],
+        '4. Core Stability (McGill / Motor Control)': ['TrA Drawing-In & Abdominal Bracing', 'Lumbar Multifidus Activation', 'McGill Curl-Up (Spine Neutral)', 'Side Bridge / Modified Side Plank', 'Bird-Dog (Opposite Arm/Leg)', 'Dead Bug (Anti-Extension)', 'Glute Bridge & Single-Leg Bridge'],
+        '5. Conditioning & Functional': ['Walking Endurance Program', 'Step-Ups & Functional Squatting', 'Daily Core HEP']
+      }
+    },
+    {
+      id: 'hip', nameEn: 'Hip', nameAr: 'الفخذ',
+      diagnoses: ['Hip Osteoarthritis', 'FAI (Femoroacetabular Impingement)', 'Gluteal Tendinopathy / GTPS', 'AVN Femoral Head Rehab', 'Post-Op THR'],
+      rom: ['Flexion', 'Extension', 'Abduction', 'Internal Rotation', 'External Rotation'],
+      muscles: ['Iliopsoas', 'Gluteus Maximus', 'Gluteus Medius', 'Hip Adductors', 'Piriformis / Deep ERs', 'Quadriceps'],
+      tests: ['FABER', 'FADIR', 'Thomas Test', 'Trendelenburg', "Ober's Test", 'Scour Test', 'Log Roll'],
+      exercises: {
+        '1. Education & Load Management': ['Joint Protection & Weight-Bearing Rules', 'Post-Op THR Precautions (if applicable)', 'Activity Modification & Pacing'],
+        '2. Manual Therapy & Mobilization': ['Hip Long-Axis Distraction', 'Hip Inferior / Posterior Glide', 'Mulligan Hip MWM', 'Iliopsoas / TFL / Piriformis MFR'],
+        '3. Stretching & Mobility': ['Hip Pendulums / Circles', 'Thomas Hip Flexor Stretch', 'Piriformis Figure-4 Stretch', 'Adductor & Hamstring Stretch'],
+        '4. Strengthening & Stability': ['Glute Bridges & Hip Thrusts', 'Clamshells with Band', 'Side-Lying Hip Abduction', 'Monster Walks / Lateral Band Walk', 'Sit-to-Stand Control'],
+        '5. Balance & Gait Training': ['Single-Leg Stance (Trendelenburg Control)', 'Step-Ups & Stairs', 'Assistive Device / Gait Training', 'Daily Home Program (HEP)']
+      }
+    },
+    {
+      id: 'knee', nameEn: 'Knee', nameAr: 'الركبة',
+      diagnoses: ['Knee Osteoarthritis (OA)', 'Post-Op ACL Reconstruction', 'Patellofemoral Pain Syndrome (PFPS)', 'Meniscal Tear', 'Patellar Tendinopathy', 'Post-Op TKR'],
+      rom: ['Flexion', 'Extension'],
+      muscles: ['Quadriceps (VMO)', 'Hamstrings', 'Gluteus Medius', 'Gluteus Maximus', 'Gastrocnemius / Soleus', 'Hip Flexors', 'ITB / TFL'],
+      tests: ['Lachman', 'Anterior Drawer', 'Posterior Drawer', 'McMurray', 'Thessaly Test', 'Valgus / Varus Stress', 'Patellar Grind (Clarke)', 'Sweep Test (Effusion)'],
+      exercises: {
+        '1. Education & Joint Protection': ['Weight & Load Management', 'Stairs & Squatting Mechanics', 'Swelling & Ice / Elevation Protocol'],
+        '2. Manual Therapy & Mobilization': ['Patellofemoral Glides (Med/Lat/Sup/Inf)', 'Tibiofemoral AP Glide (Flexion)', 'Tibiofemoral PA Glide (Extension)', 'ITB / Vastus Lateralis MFR', 'Popliteus & Calf Release', 'Scar Mobilization & Edema Drainage'],
+        '3. Stretching & Flexibility': ['Hamstrings Stretch (Strap / 90-90)', 'Quadriceps / Rectus Femoris Stretch', 'Gastrocnemius & Soleus Wall Stretch', 'ITB / TFL Stretch', 'Hip Adductors Stretch'],
+        '4. Strengthening & VMO Control': ['Quad Sets & VMO Biofeedback', 'Straight Leg Raise (4-Way SLR)', 'Heel Slides (AROM/AAROM)', 'Short / Long Arc Quads', 'Terminal Knee Extension (TKE)', 'Hip Abductors (Clamshells / Side Abd)', 'Mini-Squats & Wall Sits (CKC)', 'Eccentric Decline Squat', 'Hamstring Curls / Nordic Prog.'],
+        '5. Proprioception, Gait & RTS': ['Single-Leg Balance / Wobble Board', 'Step-Ups & Controlled Step-Downs', 'Gait Normalization (Heel-Strike)', 'Plyometrics / Hopping (RTS)', 'Joint Protection & Home Program (HEP)']
+      }
+    },
+    {
+      id: 'ankle', nameEn: 'Ankle & Foot', nameAr: 'الكاحل والقدم',
+      diagnoses: ['Lateral Ankle Sprain (ATFL/CFL)', 'Plantar Fasciitis', 'Achilles Tendinopathy', 'Post-Fracture Stiff Ankle', 'Post-Op Achilles Repair'],
+      rom: ['Dorsiflexion', 'Plantarflexion', 'Inversion', 'Eversion'],
+      muscles: ['Tibialis Anterior (DF)', 'Gastrocnemius / Soleus (PF)', 'Tibialis Posterior (Inv)', 'Peroneals (Ev)', 'Intrinsic Foot Muscles'],
+      tests: ['Anterior Drawer', 'Talar Tilt', 'Thompson Test', 'Squeeze Test (Syndesmosis)', 'Windlass Test', 'Kleiger Test', 'Weight-Bearing Lunge Test'],
+      exercises: {
+        '1. Education & Footwear': ['Footwear & Insole / Orthotic Advice', 'Load Management & Graded Walking', 'Edema Control (Elevation/Compression)'],
+        '2. Manual Therapy & Mobilization': ['Talocrural Posterior Glide (DF)', 'Subtalar Joint Mobilization', 'Mulligan Ankle DF MWM', 'Plantar Fascia & Calf MFR'],
+        '3. Stretching & Flexibility': ['Ankle Pumps / Alphabet', 'Knee-to-Wall DF Stretch', 'Gastrocnemius & Soleus Stretch', 'Plantar Fascia Toe-Extension Stretch'],
+        '4. Strengthening & Eccentric Loading': ['4-Way Ankle TheraBand', 'Alfredson Eccentric Heel Drops', 'Short-Foot / Towel Scrunches', 'Peroneal Eversion Control'],
+        '5. Balance & Return to Sport': ['Single-Leg Balance / BOSU / Wobble', 'Perturbation & Hopping Prog.', 'Daily Home Program (HEP)']
+      }
+    },
+    {
+      id: 'neuro', nameEn: 'Neuro PT', nameAr: 'أعصاب',
+      diagnoses: ['Ischemic / Hemorrhagic Stroke (Hemiplegia)', "Bell's Palsy (Facial Nerve CN VII)", 'Spinal Cord Injury / Paraplegia', 'Peripheral Neuropathy / Foot Drop', 'Parkinsonism / Ataxia', 'MS / GBS'],
+      rom: ['Shoulder Flex/Abd', 'Elbow Extension', 'Wrist/Finger Extension', 'Hip/Knee Flexion', 'Ankle Dorsiflexion'],
+      muscles: ['UL Proximal (Shoulder)', 'UL Distal / Grip', 'Trunk Stability', 'Hip / Quadriceps', 'Ankle Dorsiflexors (TA)', 'Facial Muscles'],
+      tests: ['Modified Ashworth (Spasticity)', 'Hyperreflexia / Clonus', 'Babinski Sign', 'Hoffmann Sign', 'Berg Balance Deficit', 'TUG / 10MWT Gait', 'Romberg'],
+      exercises: {
+        'A. Neuro-Facilitation (Bobath / PNF)': ['Bobath (NDT): Handling & Facilitation', 'Bobath: Trunk Control / Weight-Shift', 'Bobath: Key Points of Control', 'PNF Patterns (UL D1/D2, LL D1/D2)', 'PNF: Rhythmic Initiation & Stabilization', 'PNF: Hold-Relax / Slow Reversal', 'Brunnstrom Stage-Based Training', 'Task-Oriented / Motor Relearning', 'Mirror Therapy & CIMT', 'EMG Biofeedback & Rood'],
+        'B. Tone & ROM Management': ['Stretching: Hamstrings & Gastroc-Soleus', 'Stretching: Hip Flexors & Adductors', 'Stretching: Elbow, Wrist & Finger Flexors', 'Stretching: Shoulder ER / Abduction', 'PROM / AAROM / AROM', 'Anti-Spasticity Positioning (Side-Lying/Supine)', 'Shoulder Support / Subluxation Prevention', 'Resting Hand Splint / AFO / Serial Casting', 'Tilt Table / Standing Frame', 'Edema & Pressure Care'],
+        'C. Bed Mobility & Transfers': ['Rolling (Affected / Unaffected Side)', 'Bridging (Double / Single Leg)', 'Supine-to-Sit & Sit-to-Supine', 'Scooting in Bed / on Mat', 'Sit-to-Stand & Controlled Stand-to-Sit', 'Bed ↔ Chair / Wheelchair Transfer', 'Chair ↔ Toilet & Car Transfer', 'Floor-to-Stand (Fall Recovery)'],
+        'D. Postural Control & Positions': ['Hook-Lying / Pelvic Tilts', 'Prone on Elbows / Prone on Hands', 'Side-Lying Weight Bearing on Elbow', 'Long Sitting', 'Quadruped (4-Point) & Bird-Dog', 'Tall Kneeling & Half-Kneeling', 'Kneel-Walking & Mini Squat', 'Modified Plantigrade & Arm WB'],
+        'E. Strengthening (UL, Hand, LL & Core)': ['Quad Sets, SLR, Short/Long Arc Quads', 'Hip Abduction & Glute Bridging', 'Heel Raises & Dorsiflexion (Toe Raises)', 'Core Stability (Curl-Ups / Plank / Dead Bug)', 'Shoulder Flex/Abd & Scapular Stabilization', 'Wrist Extension & Grip Strengthening', 'Wall Push-Ups / Pulleys / TheraBand', 'Fine Motor (Pegboard / Coins / ADL Hand)'],
+        'F. Balance & Gait Training': ['Standing Static (Feet Apart / Together / Tandem)', 'Single-Leg Stance & Weight Shifts', 'Foam / BOSU / Wobble Board', 'Perturbation & Stepping Strategies', 'Parallel Bars (Weight Shifts / Stepping)', 'Walker / Quad Cane / Crutches Gait', 'Treadmill (± BWS) & Overground Gait', 'Heel Strike / Toe-Off Cueing & Backward Walk', 'Stairs, Ramps & Obstacle Course', 'Auditory Cueing (Metronome) & FES Gait'],
+        'G. Sensory, Respiratory, Facial & Family': ['Sensory Re-education & Stereognosis', 'Neglect Scanning & Dual-Task Training', 'Diaphragmatic Breathing & Chest Expansion', 'Facial PNF & Mirror Exercises (CN VII)', 'Caregiver Education: Transfers & Fall Prev.', 'Daily Home Exercise Program (HEP)']
+      }
+    },
+    {
+      id: 'peds', nameEn: 'Pediatric PT', nameAr: 'أطفال',
+      diagnoses: ['Cerebral Palsy (Spastic Diplegia)', 'Cerebral Palsy (Hemiplegia / Quadriplegia)', 'Developmental Delay / Hypotonia', "Brachial Plexus (Erb's Palsy)", 'Down Syndrome', 'Torticollis / Clubfoot / DCD'],
+      rom: ['Hip Abduction (Knee Ext)', 'Popliteal Angle (Hamstrings)', 'Ankle DF (Knee Ext/Flex)', 'Thomas / Ely Test', 'Shoulder ER / Abd'],
+      muscles: ['Neck / Head Control', 'Trunk Extensors/Flexors', 'Shoulder / Arm Control', 'Hip Extensors/Abductors', 'Lower Limb Tone (MAS/Tardieu)'],
+      tests: ['Moro / ATNR / STNR Present', 'Head Righting Reaction', 'Protective Parachute', 'Sitting / Standing Equilibrium', 'GMFCS Level Assessed', 'Milestone Delay'],
+      exercises: {
+        'A. Green-Light Interventions (Novak CP)': ['Goal-Directed & Task-Specific Training', 'Parent-Delivered Home Programme (2-3 Tasks)', 'Context-Focused Therapy (Adapt Task/Env)', 'CIMT (Unilateral CP / Hemiplegia)', 'Bimanual Training (HABIT)', 'Fitness Training (GMFCS I-III)', 'Serial Casting (Post-Botulinum Toxin)', 'Hip Surveillance & Migration Monitoring'],
+        'B. Developmental Activities by Stage': ['Head Control: Tummy Time, Pull-to-Sit', 'Rolling (Toy Tracking / Assisted)', 'Prone on Elbows / Pivoting', 'Sitting: Prop, Ring, Bench & Perturbations', 'Avoid W-Sitting; Encourage Alternatives', 'Crawling / Quadruped & Bird-Dog', 'Tall Kneeling, Half-Kneeling & Kneel-Walk', 'Pull-to-Stand & Cruising', 'Squat-to-Stand, Walking & Stairs', 'Running, Jumping & Ball Skills'],
+        'C. Tone, Strength, Gait & Orthotics': ['Sustained Stretching (Adductors / Calf / Hams)', 'Functional Strengthening (Squats / Step-Ups)', 'Treadmill Training (± Body-Weight Support)', 'Cycling / Adapted Bike & Aquatic Therapy', 'Standing Frame / Parapodium Program', 'AFO / DAFO / Footwear & Positioning', 'Wheelchair / Stroller Seating & Transfers'],
+        'D. Condition-Specific & Family Education': ['Torticollis: Stretching & Tummy Time', 'Brachial Plexus: ROM, Play & Weight-Bearing', 'Down Syndrome: Strength, Balance & Hip Care', 'Muscular Dystrophy: Gentle Stretch (No Fatigue)', 'Spina Bifida: Standing, Orthoses & Skin Care', 'Clubfoot (Ponseti) / DDH / Toe-Walking', 'Parent Coaching, Handling & Daily HEP']
+      }
+    }
+  ];
+
+  const STORAGE_KEY = 'bedaya_rosh_170_235_v1';
+  const DEFAULT_CAL = { top: 65, bottom: 28, side: 12, scale: 100, showGuides: true, showTopLines: true, headerTop: 45 };
+  const REPORT_FIELDS = ['g_addrAge','g_refDr','g_painRest','g_painAct','g_sessions','g_improvement','g_diagnosis','g_freq','g_setsReps'];
+
+  let activeRegionId = 'shoulder';
+  let outputMode = 'plan';
+  let toastTimer = null;
+  let currentPlanRevision = null;
+  let loadedHistoryList = [];
+  const openAccMap = { acc_profile: false, acc_rom: true, acc_muscle: false, acc_tests: false };
+  const undoStack = [];
+
+  const regionState = {};
+  REGIONS.forEach(r => { regionState[r.id] = { profile: {}, rom: {}, muscles: {}, tests: {}, exercises: {} }; });
+  const selectedModalities = {};
+  BEDAYA_MODALITIES.forEach(m => { selectedModalities[m] = false; });
+
+  function pushUndo(actionFn) { undoStack.push(actionFn); if (undoStack.length > 30) undoStack.shift(); }
+  function undoLastSelection() {
+    if (!undoStack.length) { showToast('لا توجد خطوة للتراجع عنها'); return; }
+    undoStack.pop()();
+    renderRegionTabs(); renderRegionBuilder(); renderModalities(); renderPreview();
+    showToast('↩️ تم التراجع عن آخر اختيار');
+  }
+  function esc(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function showToast(msg) {
+    const el = document.getElementById('toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+  function syncTopLines(field, value) {
+    if (field === 'name') document.getElementById('roshName').value = value;
+    if (field === 'addr') document.getElementById('roshAddress').value = value;
+    if (field === 'diag') document.getElementById('roshDiag').value = value;
+    requestAnimationFrame(checkOverflow);
+  }
+  function toggleAcc(id) { const el = document.getElementById(id); if (el) openAccMap[id] = el.classList.toggle('open'); }
+  function setOutputMode(mode) {
+    outputMode = mode;
+    document.getElementById('btnOutPlan').classList.toggle('active', mode === 'plan');
+    document.getElementById('btnOutReport').classList.toggle('active', mode === 'report');
+    renderPreview();
+  }
+
+  function applyCalibration(cal) {
+    const root = document.documentElement;
+    root.style.setProperty('--top-offset', `${cal.top}mm`);
+    root.style.setProperty('--bottom-margin', `${cal.bottom}mm`);
+    root.style.setProperty('--side-margin', `${cal.side}mm`);
+    root.style.setProperty('--font-scale', (cal.scale / 100).toFixed(2));
+    root.style.setProperty('--header-lines-top', `${cal.headerTop}mm`);
+    document.getElementById('valTop').textContent = `${cal.top} mm`;
+    document.getElementById('valBottom').textContent = `${cal.bottom} mm`;
+    document.getElementById('valSide').textContent = `${cal.side} mm`;
+    document.getElementById('valScale').textContent = `${cal.scale}%`;
+    document.getElementById('valHeaderTop').textContent = `${cal.headerTop} mm`;
+    const sheet = document.getElementById('sheet');
+    sheet.classList.toggle('hide-guides', !cal.showGuides);
+    sheet.classList.toggle('show-top-lines', cal.showTopLines);
+    document.getElementById('headerLinesOffsetWrap').classList.toggle('visible', cal.showTopLines);
+    requestAnimationFrame(checkOverflow);
+  }
+  function updateCalibration() {
+    const cal = {
+      top: Number(document.getElementById('calTop').value),
+      bottom: Number(document.getElementById('calBottom').value),
+      side: Number(document.getElementById('calSide').value),
+      scale: Number(document.getElementById('calScale').value),
+      showGuides: document.getElementById('toggleGuides').checked,
+      showTopLines: document.getElementById('toggleTopLines').checked,
+      headerTop: Number(document.getElementById('calHeaderTop').value)
+    };
+    applyCalibration(cal);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cal)); } catch (e) {}
+  }
+  function loadCalibration() {
+    let cal = { ...DEFAULT_CAL };
+    try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) cal = { ...DEFAULT_CAL, ...JSON.parse(raw) }; } catch (e) {}
+    cal.side = Math.max(12, Math.min(20, Number(cal.side) || 12));
+    document.getElementById('calTop').value = cal.top;
+    document.getElementById('calBottom').value = cal.bottom;
+    document.getElementById('calSide').value = cal.side;
+    document.getElementById('calScale').value = cal.scale;
+    document.getElementById('toggleGuides').checked = cal.showGuides;
+    document.getElementById('toggleTopLines').checked = cal.showTopLines;
+    document.getElementById('calHeaderTop').value = cal.headerTop;
+    applyCalibration(cal);
+  }
+  function resetCalibration() { try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} loadCalibration(); showToast('تمت استعادة هوامش الروشتة الافتراضية'); }
+
+  function buildDuplexPreview() {
+    const sourceSheet = document.getElementById('sheet');
+    const overlay = document.querySelector('.top-lines-overlay');
+    sourceSheet.appendChild(overlay);
+    document.getElementById('roshDuplex')?.remove();
+    const source = document.getElementById('reportBody');
+    const root = document.createElement('div'); root.id = 'roshDuplex';
+    sourceSheet.parentNode.appendChild(root);
+    function page(back, title) {
+      const sheet = document.createElement('div');
+      sheet.className = 'duplex-page' + (back ? ' duplex-back' : '');
+      const content = document.createElement('div'); content.className = 'duplex-content';
+      const body = document.createElement('div'); body.className = 'report-body';
+      content.appendChild(body); sheet.appendChild(content);
+      const label = document.createElement('div'); label.className = 'duplex-label no-print';
+      label.textContent = back ? 'الظهر — البرنامج العلاجي' : 'الوجه — التقييم الطبي';
+      root.append(label, sheet);
+      if (!back) {
+        const guide = sourceSheet.querySelector('.guide-zone').cloneNode(true);
+        sheet.prepend(guide);
+        sheet.classList.toggle('hide-guides', sourceSheet.classList.contains('hide-guides'));
+        sheet.classList.toggle('show-top-lines', sourceSheet.classList.contains('show-top-lines'));
+        sheet.appendChild(overlay);
+      }
+      if (title) { const h = document.createElement('div'); h.className = 'p-title'; h.textContent = title; body.appendChild(h); }
+      if (!back && document.getElementById('toggleTopLines').checked) {
+        const y = Number(document.getElementById('calHeaderTop').value);
+        [['roshName',82,63,0],['roshAddress',14,54,0],['roshDiag',82,58,10],['roshDate',13,52,10]].forEach(([id,x,w,dy]) => {
+          const f = document.createElement('div'); f.className = 'duplex-field';
+          f.style.cssText = `left:${x}mm;width:${w}mm;top:${y+dy-4.5}mm;`;
+          f.textContent = document.getElementById(id).value;
+          if(id==='roshDate'){f.style.direction='ltr';f.style.textAlign='center';}
+          sheet.appendChild(f);
+        });
+      }
+      return {sheet,content,body};
+    }
+    const front = page(false, '');
+    const back = page(true, 'TREATMENT PLAN — THERAPEUTIC PROGRAM');
+    const patient = document.getElementById('roshName').value;
+    if (patient) { const label = document.createElement('div'); label.className='p-meta-box'; label.dir='auto'; label.textContent=[patient, document.getElementById('roshDate').value, document.getElementById('roshDiag').value].filter(Boolean).join('  |  '); back.body.appendChild(label); }
+    let hasTreatment = false;
+    for (const el of source.children) {
+      if (el.classList.contains('p-empty')) continue;
+      const heading = el.querySelector('.p-sec-head')?.textContent || '';
+      const treatment = /^(Therapeutic Exercises|Modalities & Adjuncts)/i.test(heading);
+      const node = el.cloneNode(true);
+      if (node.classList.contains('p-title') && outputMode !== 'report') node.textContent = node.textContent.replace('ASSESSMENT & PLAN','ASSESSMENT');
+      (treatment ? back : front).body.appendChild(node);
+      if(treatment) hasTreatment = true;
+    }
+    if (!hasTreatment) { back.sheet.previousElementSibling.remove(); back.sheet.remove(); }
+    const last = hasTreatment ? back : front;
+    last.content.appendChild(document.querySelector('#printZone .p-signature').cloneNode(true));
+    const pages = hasTreatment ? [front,back] : [front];
+    const overflow = () => pages.some(p => p.content.scrollHeight > p.content.clientHeight + 1 || p.content.scrollWidth > p.content.clientWidth + 1);
+    if (overflow()) root.classList.add('compact');
+    const bad = overflow();
+    pages.forEach(p => p.sheet.classList.toggle('over-limit', p.content.scrollHeight > p.content.clientHeight + 1 || p.content.scrollWidth > p.content.clientWidth + 1));
+    const badge = document.getElementById('overflowIndicator');
+    badge.className = 'overflow-badge ' + (bad ? 'warning' : 'safe');
+    badge.textContent = bad ? 'المحتوى يتجاوز مساحة أحد الوجهين — قلل حجم الخط من المعايرة' : 'الوجه والظهر داخل مساحة الطباعة الآمنة';
+    return {root, bad};
+  }
+
+  function printRoshta170() {
+    renderPreview();
+    const result = buildDuplexPreview();
+    if (result.bad) { alert('المحتوى أكبر من مساحة أحد الوجهين. اضبط المعايرة قبل الطباعة.'); return; }
+    const root = result.root, parent = root.parentNode;
+    document.body.appendChild(root);
+    window.addEventListener('afterprint', () => parent.appendChild(root), {once:true});
+    window.print();
+  }
+  function checkOverflow() {
+    if (!document.getElementById('reportBody') || document.body.querySelector(':scope > #roshDuplex')) return;
+    buildDuplexPreview();
+  }
+
+  function getRegionSelectionCount(regionId) {
+    const st = regionState[regionId]; if (!st) return 0;
+    let count = 0;
+    Object.values(st.profile || {}).forEach(v => { if (v) count++; });
+    Object.values(st.rom).forEach(v => { if (v.checked) count++; });
+    Object.values(st.muscles).forEach(v => { if (v.checked) count++; });
+    Object.values(st.tests).forEach(v => { if (v === '+ve' || v === '-ve') count++; });
+    Object.values(st.exercises).forEach(v => { if (v) count++; });
+    return count;
+  }
+  function updateSectionBadges() {
+    const st = regionState[activeRegionId];
+    const setB = (id, n) => { const el = document.getElementById(id); if (el) { el.textContent = n; el.classList.toggle('show', n > 0); } };
+    setB('cnt_profile', Object.values(st.profile || {}).filter(Boolean).length);
+    setB('cnt_rom', Object.values(st.rom).filter(v => v.checked).length);
+    setB('cnt_muscle', Object.values(st.muscles).filter(v => v.checked).length);
+    setB('cnt_tests', Object.values(st.tests).filter(v => v === '+ve' || v === '-ve').length);
+  }
+  function renderRegionTabs() {
+    document.getElementById('regionTabs').innerHTML = REGIONS.map(r => {
+      const count = getRegionSelectionCount(r.id);
+      return `<button type="button" class="region-tab ${r.id === activeRegionId ? 'active' : ''}" onclick="selectRegion('${r.id}')"><span>${r.nameEn} (${r.nameAr})</span><span class="region-badge ${count > 0 ? 'has-count' : ''}">${count}</span></button>`;
+    }).join('');
+  }
+  function selectRegion(regionId) { activeRegionId = regionId; renderRegionTabs(); renderRegionBuilder(); renderPreview(); }
+
+  function renderRegionBuilder() {
+    const region = REGIONS.find(r => r.id === activeRegionId); if (!region) return;
+    const st = regionState[region.id];
+    const labelTxt = `— ${region.nameEn} (${region.nameAr})`;
+    document.getElementById('lblAssessRegion').textContent = labelTxt;
+    document.getElementById('lblExRegion').textContent = labelTxt;
+
+    const schema = PROFILE_SCHEMAS[getProfileSchemaKey(region.id)] || [];
+    if (!st.profile) st.profile = {};
+    document.getElementById('profileContainer').innerHTML = schema.map(blk => {
+      const chips = blk.items.map(it => {
+        const fullKey = `${blk.title}: ${it}`;
+        const safeKey = esc(fullKey).replace(/'/g, "\\'");
+        return `<label class="chip"><input type="checkbox" ${st.profile[fullKey] ? 'checked' : ''} onchange="toggleProfileItem('${safeKey}', this.checked)"><span>${esc(it)}</span></label>`;
+      }).join('');
+      return `<div class="profile-block"><div class="profile-block-title"><span>${esc(blk.title)}</span></div><div class="chips-wrap">${chips}</div></div>`;
+    }).join('');
+
+    document.getElementById('diagChips').innerHTML = region.diagnoses.map(d =>
+      `<button type="button" class="chip-btn" onclick="setDiagnosis('${esc(d).replace(/'/g, "\\'")}')">+ ${esc(d)}</button>`
+    ).join('');
+
+    document.getElementById('romContainer').innerHTML = region.rom.map(mov => {
+      const cur = st.rom[mov] || { checked: false, status: 'Limited', deg: '' };
+      const safeKey = esc(mov).replace(/'/g, "\\'");
+      return `<div class="rom-row ${cur.checked ? 'active-row' : ''}"><label class="m-name"><input type="checkbox" ${cur.checked ? 'checked' : ''} onchange="toggleRom('${safeKey}', this.checked)"><span>${esc(mov)}</span></label><select onchange="updateRomField('${safeKey}', 'status', this.value)"><option value="Full" ${cur.status === 'Full' ? 'selected' : ''}>Full</option><option value="Limited" ${cur.status === 'Limited' ? 'selected' : ''}>Limited</option><option value="Painful End-Range" ${cur.status === 'Painful End-Range' ? 'selected' : ''}>Painful End-Range</option></select><input type="text" class="deg-inp" placeholder="°" value="${esc(cur.deg)}" oninput="updateRomField('${safeKey}', 'deg', this.value)"></div>`;
+    }).join('');
+
+    document.getElementById('muscleContainer').innerHTML = region.muscles.map(m => {
+      const cur = st.muscles[m] || { checked: false, grade: '4/5' };
+      const safeKey = esc(m).replace(/'/g, "\\'");
+      const opts = MMT_GRADES.map(g => `<option value="${g}" ${cur.grade === g ? 'selected' : ''}>${g}</option>`).join('');
+      return `<div class="muscle-row ${cur.checked ? 'active-row' : ''}"><label><input type="checkbox" ${cur.checked ? 'checked' : ''} onchange="toggleMuscle('${safeKey}', this.checked)"><span>${esc(m)}</span></label><select onchange="updateMuscleGrade('${safeKey}', this.value)">${opts}</select></div>`;
+    }).join('');
+
+    document.getElementById('testsContainer').innerHTML = region.tests.map(t => {
+      const valTest = st.tests[t] || '';
+      const safeKey = esc(t).replace(/'/g, "\\'");
+      const rowCls = valTest === '+ve' ? 'pos-row' : (valTest === '-ve' ? 'neg-row' : '');
+      return `<div class="test-row ${rowCls}"><span class="test-name">${esc(t)}</span><div class="tri-group"><button type="button" class="tri-btn ${valTest === '+ve' ? 'active-pos' : ''}" onclick="setSpecialTest('${safeKey}', '+ve')">+ve</button><button type="button" class="tri-btn ${valTest === '-ve' ? 'active-neg' : ''}" onclick="setSpecialTest('${safeKey}', '-ve')">-ve</button></div></div>`;
+    }).join('');
+
+    let exHtml = '';
+    Object.entries(region.exercises).forEach(([cat, list], idx) => {
+      const accId = `acc_ex_${idx}`;
+      if (typeof openAccMap[accId] === 'undefined') openAccMap[accId] = (idx === 0);
+      const selCount = list.filter(ex => st.exercises[ex]).length;
+      const chips = list.map(ex => {
+        const safeKey = esc(ex).replace(/'/g, "\\'");
+        return `<label class="chip"><input type="checkbox" ${st.exercises[ex] ? 'checked' : ''} onchange="toggleExercise('${safeKey}', this.checked)"><span>${esc(ex)}</span></label>`;
+      }).join('');
+      exHtml += `<div class="acc-group ${openAccMap[accId] ? 'open' : ''}" id="${accId}"><button type="button" class="acc-head" onclick="toggleAcc('${accId}')"><span>${esc(cat)}</span><span class="acc-meta"><span class="acc-count ${selCount > 0 ? 'show' : ''}">${selCount}</span><span class="acc-arrow">▾</span></span></button><div class="acc-body"><div class="chips-wrap">${chips}</div></div></div>`;
+    });
+    document.getElementById('exercisesContainer').innerHTML = exHtml;
+    updateSectionBadges();
+  }
+
+  function renderModalities() {
+    document.getElementById('modalitiesContainer').innerHTML = BEDAYA_MODALITIES.map(m => {
+      const safeKey = esc(m).replace(/'/g, "\\'");
+      const isOn = !!selectedModalities[m];
+      return `<label class="mod-row ${isOn ? 'active-row' : ''}"><input type="checkbox" ${isOn ? 'checked' : ''} onchange="toggleModality('${safeKey}', this.checked)"><span>${esc(m)}</span></label>`;
+    }).join('');
+  }
+
+  function setDiagnosis(text) {
+    const prev = document.getElementById('g_diagnosis').value;
+    pushUndo(() => { document.getElementById('g_diagnosis').value = prev; document.getElementById('roshDiag').value = prev; });
+    document.getElementById('g_diagnosis').value = text; document.getElementById('roshDiag').value = text; renderPreview();
+  }
+  function toggleRom(mov, checked) {
+    const rId = activeRegionId, st = regionState[rId], prev = st.rom[mov] ? { ...st.rom[mov] } : null;
+    pushUndo(() => { if (prev) regionState[rId].rom[mov] = prev; else delete regionState[rId].rom[mov]; });
+    if (!st.rom[mov]) st.rom[mov] = { checked: false, status: 'Limited', deg: '' };
+    st.rom[mov].checked = checked; renderRegionBuilder(); renderRegionTabs(); renderPreview();
+  }
+  function updateRomField(mov, field, value) {
+    const st = regionState[activeRegionId];
+    if (!st.rom[mov]) st.rom[mov] = { checked: true, status: 'Limited', deg: '' };
+    st.rom[mov][field] = value; st.rom[mov].checked = true;
+    if (field === 'status') renderRegionBuilder(); else updateSectionBadges();
+    renderRegionTabs(); renderPreview();
+  }
+  function toggleMuscle(m, checked) {
+    const rId = activeRegionId, st = regionState[rId], prev = st.muscles[m] ? { ...st.muscles[m] } : null;
+    pushUndo(() => { if (prev) regionState[rId].muscles[m] = prev; else delete regionState[rId].muscles[m]; });
+    if (!st.muscles[m]) st.muscles[m] = { checked: false, grade: '4/5' };
+    st.muscles[m].checked = checked; renderRegionBuilder(); renderRegionTabs(); renderPreview();
+  }
+  function updateMuscleGrade(m, grade) { const st = regionState[activeRegionId]; if (!st.muscles[m]) st.muscles[m] = { checked: true, grade }; st.muscles[m].grade = grade; st.muscles[m].checked = true; renderRegionBuilder(); renderRegionTabs(); renderPreview(); }
+  function setSpecialTest(t, stateVal) {
+    const rId = activeRegionId, prev = regionState[rId].tests[t] || '';
+    pushUndo(() => { regionState[rId].tests[t] = prev; });
+    regionState[rId].tests[t] = (regionState[rId].tests[t] === stateVal) ? '' : stateVal;
+    renderRegionBuilder(); renderRegionTabs(); renderPreview();
+  }
+  function toggleProfileItem(key, checked) {
+    const rId = activeRegionId, st = regionState[rId]; if (!st.profile) st.profile = {};
+    const prev = !!st.profile[key]; pushUndo(() => { regionState[rId].profile[key] = prev; });
+    st.profile[key] = checked; renderRegionBuilder(); renderRegionTabs(); renderPreview();
+  }
+  function toggleAllExAcc(expand) {
+    const region = REGIONS.find(r => r.id === activeRegionId); if (!region) return;
+    Object.keys(region.exercises).forEach((_, idx) => { const accId = `acc_ex_${idx}`; openAccMap[accId] = expand; document.getElementById(accId)?.classList.toggle('open', expand); });
+  }
+  function toggleExercise(ex, checked) {
+    const rId = activeRegionId, prev = !!regionState[rId].exercises[ex];
+    pushUndo(() => { regionState[rId].exercises[ex] = prev; });
+    regionState[rId].exercises[ex] = checked; renderRegionBuilder(); renderRegionTabs(); renderPreview();
+  }
+  function toggleModality(mod, checked) { const prev = !!selectedModalities[mod]; pushUndo(() => { selectedModalities[mod] = prev; }); selectedModalities[mod] = checked; renderModalities(); renderPreview(); }
+  function clearModalitiesOnly() { BEDAYA_MODALITIES.forEach(m => { selectedModalities[m] = false; }); renderModalities(); renderPreview(); showToast('تم تفريغ الأجهزة المختارة'); }
+
+  function addNoteRow(initialText = '') {
+    const list = document.getElementById('notesEditorList'); if (!list) return;
+    const row = document.createElement('div'); row.className = 'note-edit-row';
+    const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'Write clinical finding or recommendation...'; inp.value = initialText; inp.oninput = renderPreview;
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn-del-note'; del.textContent = '×'; del.onclick = () => { row.remove(); renderPreview(); };
+    row.append(inp, del); list.appendChild(row); renderPreview();
+  }
+  function getNotes() { return Array.from(document.querySelectorAll('#notesEditorList input')).map(i => i.value.trim()).filter(Boolean); }
+
+  function collectSummaryData() {
+    const regionsWithData = REGIONS.filter(r => getRegionSelectionCount(r.id) > 0);
+    const profileItems = [], romItems = [], muscleItems = [], testItems = [], exItems = [];
+    const multiRegion = regionsWithData.length > 1;
+    regionsWithData.forEach(r => {
+      const st = regionState[r.id], prefix = multiRegion ? `[${r.nameEn}] ` : '';
+      Object.entries(st.profile || {}).forEach(([k, v]) => { if (v) profileItems.push(prefix + k); });
+      r.rom.forEach(mov => { const item = st.rom[mov]; if (item && item.checked) romItems.push({ label: prefix + mov, val: item.status + (item.deg.trim() ? ` (${item.deg.trim()}°)` : '') }); });
+      r.muscles.forEach(m => { const item = st.muscles[m]; if (item && item.checked) muscleItems.push({ label: prefix + m, val: item.grade }); });
+      r.tests.forEach(t => { const res = st.tests[t]; if (res === '+ve' || res === '-ve') testItems.push({ label: prefix + t, res }); });
+      Object.values(r.exercises).flat().forEach(ex => { if (st.exercises[ex]) exItems.push(prefix + ex); });
+    });
+    const modItems = BEDAYA_MODALITIES.filter(m => selectedModalities[m]);
+    return { regionsWithData, profileItems, romItems, muscleItems, testItems, exItems, modItems };
+  }
+
+  function renderPreview() {
+    const container = document.getElementById('reportBody'); if (!container) return;
+    const { regionsWithData, profileItems, romItems, muscleItems, testItems, exItems, modItems } = collectSummaryData();
+    const activeRegionObj = REGIONS.find(r => r.id === activeRegionId);
+    const titleRegions = regionsWithData.length > 0 ? regionsWithData.map(r => r.nameEn.toUpperCase()).join(' + ') : activeRegionObj.nameEn.toUpperCase();
+    let sections = [];
+    const totalSelectedCount = profileItems.length + romItems.length + muscleItems.length + testItems.length + exItems.length + modItems.length;
+
+    if (outputMode === 'report') {
+      sections.push(`<div class="p-title">PHYSIOTHERAPY PROGRESS REPORT &mdash; ${esc(titleRegions)}</div>`);
+      sections.push(`<div class="p-dear">Dear Dr. ${esc(val('g_refDr') || '............................................')},</div>`);
+      sections.push(`<div class="p-opening">Thanks a lot for your kind referral of this case.</div>`);
+    } else {
+      sections.push(`<div class="p-title">CLINICAL ASSESSMENT &amp; PLAN &mdash; ${esc(titleRegions)}</div>`);
+      if (val('g_refDr')) sections.push(`<div class="p-dear">Dear Dr. ${esc(val('g_refDr'))},</div>`);
+    }
+
+    const metaItems = [];
+    if (val('g_diagnosis')) metaItems.push(`<span><strong>Diagnosis:</strong> ${esc(val('g_diagnosis'))}</span>`);
+    const sideEl = document.querySelector('input[name="g_side"]:checked');
+    if (sideEl) metaItems.push(`<span><strong>Side:</strong> ${esc(sideEl.value)}</span>`);
+    const stages = Array.from(document.querySelectorAll('#g_stageGroup input:checked')).map(c => c.value);
+    if (stages.length) metaItems.push(`<span><strong>Stage:</strong> ${esc(stages.join(', '))}</span>`);
+    if (metaItems.length) sections.push(`<div class="p-meta-box">${metaItems.join('')}</div>`);
+
+    const painText = [val('g_painRest'), val('g_painAct')].filter(Boolean).join(' -> ');
+    if (outputMode === 'report') {
+      sections.push(`<div class="p-kpi-3"><div class="p-kpi-box"><small>No. of Sessions</small><strong>${esc(val('g_sessions') || '—')}</strong></div><div class="p-kpi-box"><small>Improvement (%)</small><strong>${esc(val('g_improvement') || '—')}</strong></div><div class="p-kpi-box"><small>Pain VAS (0–10)</small><strong>${esc(painText || '—')}</strong></div></div>`);
+    }
+    if (profileItems.length) sections.push(`<div class="p-sec"><div class="p-sec-head">Clinical Profile, Flags &amp; Outcome Measures</div><div class="p-inline-list">${profileItems.map(x => `<span class="p-item">${esc(x)}</span>`).join('')}</div></div>`);
+    if (romItems.length) sections.push(`<div class="p-sec"><div class="p-sec-head">Range of Motion (ROM)</div><div class="p-inline-list">${romItems.map(x => `<span class="p-item"><strong>${esc(x.label)}:</strong> ${esc(x.val)}</span>`).join('')}</div></div>`);
+    if (muscleItems.length) sections.push(`<div class="p-sec"><div class="p-sec-head">Muscle Strength / Tone</div><div class="p-inline-list">${muscleItems.map(x => `<span class="p-item"><strong>${esc(x.label)}:</strong> ${esc(x.val)}</span>`).join('')}</div></div>`);
+    if (testItems.length) sections.push(`<div class="p-sec"><div class="p-sec-head">Special Tests &amp; Clinical Signs</div><div class="p-inline-list">${testItems.map(x => `<span class="p-item">${esc(x.label)}: <span class="${x.res === '+ve' ? 'p-badge-pos' : 'p-badge-neg'}">${x.res}</span></span>`).join('')}</div></div>`);
+
+    const dosageParts = [];
+    if (val('g_freq')) dosageParts.push(`<strong>Freq:</strong> ${esc(val('g_freq'))}`);
+    if (val('g_setsReps')) dosageParts.push(`<strong>Dosage:</strong> ${esc(val('g_setsReps'))}`);
+    if (exItems.length || dosageParts.length) sections.push(`<div class="p-sec"><div class="p-sec-head">Therapeutic Exercises ${dosageParts.length ? '&mdash; ' + dosageParts.join(' | ') : ''}</div>${exItems.length ? `<div class="p-inline-list">${exItems.map(x => `<span class="p-item">&#9745; ${esc(x)}</span>`).join('')}</div>` : ''}</div>`);
+    if (modItems.length) sections.push(`<div class="p-sec"><div class="p-sec-head">Modalities &amp; Adjuncts</div><div class="p-inline-list">${modItems.map(m => `<span class="p-item">&#9745; ${esc(m)}</span>`).join('')}</div></div>`);
+
+    const notes = getNotes();
+    if (notes.length) sections.push(`<div class="p-sec"><div class="p-sec-head">Clinical Findings &amp; Recommendations</div><ol class="p-notes-ol">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ol></div>`);
+    if (totalSelectedCount === 0 && !val('g_diagnosis') && notes.length === 0) sections.push(`<div class="p-empty">افتح القوائم المنسدلة على اليمين وحدد بنود التقييم والتمارين لتظهر هنا فوراً.</div>`);
+
+    container.innerHTML = sections.join('');
+    document.getElementById('previewSummaryCount').textContent = `${totalSelectedCount} عناصر محددة`;
+    requestAnimationFrame(checkOverflow);
+  }
+
+  function buildSnapshotObject() {
+    return {
+      fields: Object.fromEntries(REPORT_FIELDS.map(k => [k, val(k)])),
+      regions: regionState,
+      modalities: selectedModalities,
+      active: activeRegionId,
+      side: document.querySelector('input[name="g_side"]:checked')?.value || '',
+      stages: Array.from(document.querySelectorAll('#g_stageGroup input:checked')).map(x => x.value),
+      notes: getNotes(),
+    };
+  }
+
+  function applySnapshotObject(snap) {
+    if (!snap || typeof snap !== 'object') return;
+    if (snap.fields) REPORT_FIELDS.forEach(k => { document.getElementById(k).value = String(snap.fields[k] || ''); });
+    if (snap.regions) REGIONS.forEach(rr => { regionState[rr.id] = snap.regions[rr.id] || { profile: {}, rom: {}, muscles: {}, tests: {}, exercises: {} }; });
+    if (snap.modalities) BEDAYA_MODALITIES.forEach(m => { selectedModalities[m] = !!snap.modalities[m]; });
+    if (snap.active && REGIONS.some(x => x.id === snap.active)) activeRegionId = snap.active;
+    document.querySelectorAll('input[name="g_side"]').forEach(x => { x.checked = x.value === (snap.side || ''); });
+    document.querySelectorAll('#g_stageGroup input').forEach(x => { x.checked = (snap.stages || []).includes(x.value); });
+    document.getElementById('notesEditorList').innerHTML = '';
+    const notes = Array.isArray(snap.notes) && snap.notes.length ? snap.notes : [''];
+    notes.forEach(n => addNoteRow(n));
+    syncTopLines('addr', val('g_addrAge'));
+    syncTopLines('diag', val('g_diagnosis'));
+    renderRegionTabs(); renderRegionBuilder(); renderModalities(); renderPreview();
+  }
+
+  async function initSupabaseSession() {
+    const bridge = window.bedayaBridge;
+    if (!bridge) return;
+    try {
+      const prof = await bridge.getCurrentStaffProfile();
+      if (!prof || !['manager', 'doctor'].includes(prof.role)) {
+        document.getElementById('authOverlay').style.display = 'flex';
+        document.getElementById('staffBanner').textContent = 'يرجى تسجيل الدخول بحساب مدير أو دكتور';
+        return;
+      }
+      document.getElementById('authOverlay').style.display = 'none';
+      document.getElementById('staffBanner').textContent = `مسجل باسم: ${prof.display_name || prof.id} (${prof.role})`;
+      if (val('sbPatientId')) await loadPatientFromSupabase();
+    } catch (err) {
+      document.getElementById('authOverlay').style.display = 'flex';
+      document.getElementById('staffBanner').textContent = 'يرجى تسجيل الدخول';
+    }
+  }
+
+  document.getElementById('authForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('authMsg');
+    msg.textContent = 'جاري التحقق...';
+    try {
+      await window.bedayaBridge.signInStaff(document.getElementById('authEmail').value, document.getElementById('authPass').value);
+      msg.textContent = '';
+      await initSupabaseSession();
+    } catch (err) {
+      msg.textContent = `فشل الدخول: ${err.message}`;
+    }
+  });
+
+  async function loadPatientFromSupabase() {
+    const bridge = window.bedayaBridge;
+    const pid = val('sbPatientId');
+    const stEl = document.getElementById('sbStatus');
+    if (!bridge || !pid) { stEl.textContent = 'أدخل Patient ID أولاً'; return; }
+    stEl.textContent = 'جاري التحميل...';
+    try {
+      const [pats, plans, reps] = await Promise.all([
+        bridge.fetchPatients({ search: pid, limit: 10 }),
+        bridge.fetchTreatmentPlans({ patientId: pid, limit: 20 }),
+        bridge.fetchMedicalReports({ patientId: pid, limit: 20 }),
+      ]);
+      const p = pats.find(x => x.id === pid) || pats[0];
+      if (p) {
+        document.getElementById('g_patientName').value = p.full_name || '';
+        document.getElementById('g_phone').value = p.phone || '';
+        syncTopLines('name', p.full_name || '');
+        if (p.diagnosis && !val('g_diagnosis')) {
+          document.getElementById('g_diagnosis').value = p.diagnosis;
+          syncTopLines('diag', p.diagnosis);
+        }
+      }
+      loadedHistoryList = [
+        ...plans.map(x => ({ kind: 'plan', id: x.id, rev: x.revision, date: String(x.created_at || '').slice(0, 10), snap: x.plan })),
+        ...reps.map(x => ({ kind: 'report', id: x.id, date: x.report_date || '', snap: x.snapshot })),
+      ];
+      const sel = document.getElementById('sbHistorySelect');
+      sel.innerHTML = '<option value="">اختر سجل سابق للعرض (' + loadedHistoryList.length + ')</option>' +
+        loadedHistoryList.map((item, idx) => `<option value="${idx}">${item.kind === 'plan' ? 'خطة' : 'تقرير'} — ${item.date} (${item.id})</option>`).join('');
+      stEl.textContent = `تم تحميل ملف المريض (${plans.length} خطة، ${reps.length} تقرير).`;
+      renderPreview();
+    } catch (err) {
+      stEl.textContent = `تعذر التحميل: ${err.message}`;
+    }
+  }
+
+  function applySelectedHistory(idxStr) {
+    if (idxStr === '') return;
+    const item = loadedHistoryList[Number(idxStr)];
+    if (!item) return;
+    if (item.kind === 'plan') {
+      document.getElementById('sbPlanId').value = item.id;
+      currentPlanRevision = item.rev ?? null;
+    }
+    applySnapshotObject(item.snap);
+    showToast(`تم عرض ${item.kind === 'plan' ? 'الخطة' : 'التقرير'} (${item.id})`);
+  }
+
+  async function saveToSupabase() {
+    const bridge = window.bedayaBridge;
+    const btn = document.getElementById('saveSupabaseBtn');
+    const stEl = document.getElementById('sbStatus');
+    const pid = val('sbPatientId');
+    const reqId = val('sbRequestId');
+    const planId = val('sbPlanId');
+
+    if (!bridge) { showToast('جاري تحميل الاتصال...'); return; }
+    const snapshot = buildSnapshotObject();
+    const { regionsWithData, exItems, modItems } = collectSummaryData();
+    const summaryText = [
+      val('g_diagnosis') ? `Diagnosis: ${val('g_diagnosis')}` : '',
+      regionsWithData.length ? `Regions: ${regionsWithData.map(r => r.nameEn).join(', ')}` : '',
+      val('g_improvement') ? `Improvement: ${val('g_improvement')}` : '',
+      exItems.length ? `Exercises: ${exItems.length}` : '',
+      modItems.length ? `Modalities: ${modItems.join(', ')}` : '',
+      getNotes().join(' | '),
+    ].filter(Boolean).join(' — ') || 'Clinical Assessment & Plan';
+
+    btn.disabled = true;
+    try {
+      if (reqId) {
+        const res = await bridge.submitMedicalReport({ requestId: reqId, snapshot, summary: summaryText });
+        stEl.textContent = `تم حفظ التقرير الطبي بنجاح — ID: ${res.id}`;
+        showToast(`✅ تم حفظ التقرير الطبي (${res.id})`);
+      } else {
+        if (!pid) { alert('أدخل Patient ID أولاً لحفظ الخطة العلاجية.'); return; }
+        const res = await bridge.saveTreatmentPlan({
+          id: planId || null,
+          patientId: pid,
+          plan: snapshot,
+          expectedRevision: planId ? currentPlanRevision : null,
+        });
+        document.getElementById('sbPlanId').value = res.id;
+        currentPlanRevision = res.revision;
+        stEl.textContent = `تم حفظ الخطة العلاجية بنجاح — ID: ${res.id} (Rev ${res.revision})`;
+        showToast(`✅ تم حفظ الخطة العلاجية (${res.id})`);
+      }
+      if (pid) await loadPatientFromSupabase();
+    } catch (err) {
+      stEl.textContent = `فشل الحفظ: ${err.message}`;
+      alert(`فشل الحفظ: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function sendProgramWhatsApp() {
+    const phone = val('g_phone').replace(/\D/g, '');
+    const pName = val('g_patientName') || val('roshName') || 'حضرتك';
+    if (!phone) { alert('اكتب رقم موبايل المريض أولاً'); return; }
+    const cleanPh = phone.startsWith('0') ? ('2' + phone) : phone;
+    const { exItems, modItems } = collectSummaryData();
+    const lines = [...exItems, ...modItems].map(x => `• ${x}`);
+    const dosage = [val('g_freq'), val('g_setsReps')].filter(Boolean).join(' | ');
+    const msg = `أهلاً أ/ ${pName}، معاك مركز بداية للعلاج الطبيعي والتأهيل 🏥\n`
+      + `ده برنامج التمارين والتأهيل الخاص بحضرتك:\n`
+      + (lines.length ? lines.join('\n') : 'يرجى الالتزام بالبرنامج العلاجي الموضح بالزيارة.')
+      + (dosage ? `\n\nالجرعة: ${dosage}` : '') + '\n\nللاستفسار: 01013448081';
+    window.open('https://wa.me/' + cleanPh + '?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  function clearCurrentRegion() {
+    regionState[activeRegionId] = { profile: {}, rom: {}, muscles: {}, tests: {}, exercises: {} };
+    renderRegionTabs(); renderRegionBuilder(); renderPreview();
+    showToast('تم تفريغ القسم الحالي');
+  }
+  function clearAllAssessment() {
+    REPORT_FIELDS.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    document.querySelectorAll('input[name="g_side"], #g_stageGroup input').forEach(x => { x.checked = false; });
+    REGIONS.forEach(r => { regionState[r.id] = { profile: {}, rom: {}, muscles: {}, tests: {}, exercises: {} }; });
+    BEDAYA_MODALITIES.forEach(m => { selectedModalities[m] = false; });
+    document.getElementById('notesEditorList').innerHTML = '';
+    addNoteRow('');
+    renderRegionTabs(); renderRegionBuilder(); renderModalities(); renderPreview();
+    showToast('تم تفريغ التقييم بالكامل');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadCalibration();
+    const now = new Date();
+    document.getElementById('roshDate').value = `${String(now.getDate()).padStart(2,'0')} / ${String(now.getMonth()+1).padStart(2,'0')} / ${now.getFullYear()}`;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('patientId')) document.getElementById('sbPatientId').value = params.get('patientId');
+    if (params.get('requestId')) document.getElementById('sbRequestId').value = params.get('requestId');
+    if (params.get('planId')) document.getElementById('sbPlanId').value = params.get('planId');
+    if (params.get('mode') === 'report' || params.get('requestId')) setOutputMode('report');
+    renderRegionTabs(); renderRegionBuilder(); renderModalities(); addNoteRow('');
+    if (window.bedayaBridge) initSupabaseSession();
+    else window.addEventListener('bedaya-bridge-ready', initSupabaseSession, { once: true });
+    window.addEventListener('resize', () => requestAnimationFrame(checkOverflow));
+  });
+</script>
+</body>
+</html>

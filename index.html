@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز بداية للعلاج الطبيعي والتأهيل — V13.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --navy: #0f2537;
+      --navy-2: #16334a;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --gold: #c8a048;
+      --gold-soft: #fef3c7;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --in: #15803d; --in-bg: #dcfce7;
+      --out: #b91c1c; --out-bg: #fee2e2;
+      --warn: #b45309; --warn-bg: #fef3c7;
+      --blue: #1d4ed8; --blue-bg: #dbeafe;
+      --wa: #16a34a;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 37, 55, 0.05);
+      --shadow-lg: 0 12px 32px rgba(15, 37, 55, 0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .hidden-role, [hidden] { display: none !important; }
+    button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .kpi-val, td { font-variant-numeric: tabular-nums; }
+
+    /* Login */
+    .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at top right, #16334a 0%, #0f2537 55%, #091824 100%); }
+    .login-card { width: 100%; max-width: 420px; background: #fff; border-radius: 20px; padding: 32px 28px; box-shadow: var(--shadow-lg); border-top: 4px solid var(--gold); }
+    .login-brand { text-align: center; margin-bottom: 24px; }
+    .login-logo { width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 16px; background: linear-gradient(135deg, var(--navy), var(--teal)); color: var(--gold-soft); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; }
+    .login-brand h1 { margin: 0; font-size: 22px; font-weight: 900; color: var(--navy); }
+    .login-brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+    .login-form { display: grid; gap: 14px; }
+    .field-grp { display: grid; gap: 5px; }
+    .field-grp label { font-size: 13px; font-weight: 700; color: #334155; }
+
+    /* Header */
+    .app-header { background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 12px 20px; border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 14px rgba(15, 37, 55, 0.16); }
+    .header-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .brand-icon { width: 40px; height: 40px; border-radius: 11px; background: rgba(200, 160, 72, 0.18); border: 1px solid rgba(200, 160, 72, 0.45); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .brand-text h2 { margin: 0; font-size: 18px; font-weight: 900; color: #fff; }
+    .brand-meta { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 12px; color: #cbd5e1; }
+    .role-pill { background: rgba(255,255,255,0.14); color: var(--gold-soft); padding: 1px 10px; border-radius: 999px; font-weight: 800; font-size: 11px; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .header-date { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; height: 36px; padding: 0 10px; border-radius: 9px; font-family: inherit; font-weight: 700; }
+
+    .pulse-wrap, .tabs-wrap, .main-wrap { max-width: 1320px; margin: 14px auto 0; padding: 0 16px; }
+    .main-wrap { margin-bottom: 40px; display: grid; gap: 16px; }
+    .pulse-bar, .tabs, .seg-bar { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .pulse-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .p-chip { padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+    .p-total { background: #e0f2fe; color: #0369a1; }
+    .p-done { background: var(--in-bg); color: var(--in); }
+    .p-wait { background: var(--warn-bg); color: var(--warn); }
+    .p-active { background: var(--blue-bg); color: var(--blue); }
+    .p-cancel { background: var(--out-bg); color: var(--out); }
+    .p-cash { background: #fef9c3; color: #854d0e; }
+
+    .tab-btn { background: transparent; color: #334155; border: none; height: 38px; padding: 0 15px; border-radius: 999px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .tab-btn.active { background: var(--teal); color: #fff; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25); }
+    .tab-panel { display: none; gap: 16px; }
+    .tab-panel.active { display: grid; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-top h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .kpi-grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .kpi-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .kpi-card { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .kpi-card.highlight { border-color: var(--teal); background: var(--teal-soft); }
+    .kpi-val { font-size: 26px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+    .in { color: var(--in) !important; }
+    .out { color: var(--out) !important; }
+
+    .seg-group { display: inline-flex; background: #f1f5f9; padding: 4px; border-radius: 999px; gap: 4px; }
+    .seg-btn { border: none; background: transparent; color: #334155; height: 34px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-weight: 800; cursor: pointer; }
+    .seg-btn.active { background: var(--navy); color: #fff; }
+
+    input, select, textarea, button { font-family: inherit; font-size: 13.5px; border-radius: 10px; }
+    input, select, textarea { border: 1.5px solid var(--border); background: #fff; color: var(--text); padding: 0 12px; height: 40px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
+    input:disabled, input[readonly] { background: #f1f5f9; color: #64748b; }
+    button { height: 40px; padding: 0 16px; border: none; background: var(--teal); color: #fff; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.secondary { background: var(--navy); }
+    button.gold { background: var(--gold); color: var(--navy); font-weight: 800; }
+    button.wa { background: var(--wa); color: #fff; }
+    button.danger { background: var(--out); }
+    button.ghost { background: #e2e8f0; color: #1e293b; }
+    button.sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+
+    .table-wrap { overflow-x: auto; max-height: 440px; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
+    th { background: #f8fafc; color: #475569; font-weight: 800; position: sticky; top: 0; z-index: 2; }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 11px; direction: ltr; display: inline-block; color: var(--muted); }
+    .pat-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+    .pat-link { font-weight: 800; color: var(--navy); background: none; border: none; height: auto; padding: 0; text-decoration: underline; cursor: pointer; font-size: 13.5px; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; display: inline-block; }
+    .badge-in { background: var(--in-bg); color: var(--in); }
+    .badge-out { background: var(--out-bg); color: var(--out); }
+    .badge-rev { background: var(--warn-bg); color: var(--warn); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .msg { font-size: 13px; font-weight: 700; margin-top: 8px; }
+    .divider { border: none; border-top: 1px dashed var(--border); margin: 16px 0; }
+    pre.out-box { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px; font-size: 12px; direction: ltr; text-align: left; max-height: 220px; overflow: auto; margin: 10px 0 0; }
+
+    /* Interactive Queue Cards (inspired by Apps Script clinical card) */
+    .q-cards-grid { display: grid; gap: 12px; }
+    .q-card { background: #fff; border: 1.5px solid var(--border); border-inline-start: 5px solid var(--warn); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; box-shadow: var(--shadow); }
+    .q-card.st-in_session { border-inline-start-color: var(--blue); }
+    .q-card.st-finished, .q-card.st-done { border-inline-start-color: var(--in); }
+    .q-card.st-cancelled { border-inline-start-color: var(--out); opacity: 0.78; }
+    .q-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .q-card-title { display: flex; align-items: center; gap: 10px; }
+    .q-num { width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 900; display: grid; place-items: center; }
+    .q-meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .q-warn-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800; }
+    .q-plan-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .q-handover { background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; }
+    .q-card-actions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 8px; border-top: 1px dashed var(--border); align-items: center; }
+
+    dialog.bedaya-dialog { width: min(780px, 96vw); max-height: 90vh; border: 2px solid var(--gold); border-radius: 18px; padding: 0; overflow: auto; background: #fff; color: var(--text); box-shadow: var(--shadow-lg); }
+    dialog.bedaya-dialog::backdrop { background: rgba(15, 37, 55, 0.65); backdrop-filter: blur(2px); }
+    .dlg-head { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 2; }
+    .dlg-body { padding: 18px; display: grid; gap: 14px; }
+    .wf-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface-soft); margin-top: 8px; }
+    .checks-grid { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; padding: 12px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; }
+    .check-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; background: #fff; border: 1.5px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .check-chip input { height: auto; margin: 0; accent-color: var(--teal); }
+
+    .toast { position: fixed; bottom: 20px; left: 20px; z-index: 9999; background: var(--navy); color: #fff; border-right: 4px solid var(--gold); padding: 11px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 700; opacity: 0; transform: translateY(16px); pointer-events: none; transition: all 0.22s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <datalist id="patientsList"></datalist>
+
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo">🏥</div>
+        <h1>مركز بداية للعلاج الطبيعي</h1>
+        <p>المنظومة الإدارية والطبية — V13.1</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <div class="field-grp">
+          <label for="emailInput">البريد الإلكتروني</label>
+          <input id="emailInput" type="email" placeholder="name@example.com" autocomplete="username" required />
+        </div>
+        <div class="field-grp">
+          <label for="passwordInput">كلمة المرور</label>
+          <input id="passwordInput" type="password" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <button id="loginBtn" type="submit" style="height:44px; font-size:15px;">تسجيل الدخول</button>
+        <div id="loginError" class="msg out" style="text-align:center; margin-top:0;"></div>
+      </form>
+    </div>
+  </section>
+
+  <div id="appShell" class="hidden-role">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-box">
+          <div class="brand-icon">🏥</div>
+          <div class="brand-text">
+            <h2>مركز بداية</h2>
+            <div class="brand-meta">
+              <span id="staffNameLabel">—</span>
+              <span id="staffRoleBadge" class="role-pill">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <input id="globalDate" type="date" class="header-date" title="تاريخ العرض اليومي" />
+          <button id="globalRefreshBtn" type="button" class="secondary" style="height:36px;">🔄 تحديث</button>
+          <button id="rtBellBtn" type="button" class="secondary" style="height:36px;" title="التنبيهات اللحظية">🔔 <span id="rtBellBadge" class="role-pill hidden-role">0</span></button>
+          <a href="booking.html" target="_blank" class="wa" style="height:36px; padding:0 12px; border-radius:10px; text-decoration:none; font-weight:700; display:inline-flex; align-items:center;">🌐 حجز أونلاين</a>
+          <button id="logoutBtn" type="button" class="danger" style="height:36px;">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="pulse-wrap">
+      <div class="pulse-bar">
+        <div class="pulse-chips">
+          <span class="pulse-title">📊 نبض اليوم:</span>
+          <span class="p-chip p-total">حالات اليوم: <b id="pTotal">0</b></span>
+          <span class="p-chip p-done">تمت: <b id="pDone">0</b></span>
+          <span class="p-chip p-wait">في الانتظار: <b id="pWait">0</b></span>
+          <span class="p-chip p-active">جاري الجلسة: <b id="pActive">0</b></span>
+          <span class="p-chip p-cancel">ملغي: <b id="pCancel">0</b></span>
+          <span id="pCashChip" class="p-chip p-cash">صافي الخزينة: <b id="pCash">0 ج</b></span>
+        </div>
+        <div class="row">
+          <button id="topV94Btn" type="button" class="gold sm" style="height:34px; padding:0 14px;" onclick="window.open('report.html', '_blank')">📋 شيت التقييم والريبورت الطبي</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs-wrap">
+      <nav id="tabsBar" class="tabs">
+        <button type="button" class="tab-btn active" data-tab="queueTab">🩺 الطابور والجلسات</button>
+        <button type="button" class="tab-btn" data-tab="patientsTab">📁 ملفات المرضى والباقات</button>
+        <button type="button" class="tab-btn" data-tab="treasuryTab">💰 الخزينة والتحليلات</button>
+        <button type="button" class="tab-btn" data-tab="plansTab">📊 الخطط والتقارير الطبية</button>
+        <button type="button" class="tab-btn" data-tab="opsTab">⚙️ عمليات إضافية</button>
+      </nav>
+    </div>
+
+    <main class="main-wrap">
+      <section id="queueTab" class="tab-panel active">
+        <div class="seg-bar">
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" data-q-seg="all">كل المركز</button>
+            <button type="button" class="seg-btn" data-q-seg="adults">طابور الكبار</button>
+            <button type="button" class="seg-btn" data-q-seg="peds">طابور الأطفال</button>
+          </div>
+          <div class="row">
+            <input id="qFilterDate" type="date" style="height:36px;" />
+            <button id="toggleQueueAddBtn" type="button" class="sm" style="height:36px;">+ إضافة مريض للطابور</button>
+            <button id="loadQueueBtn" type="button" class="secondary sm" style="height:36px;">تحديث الطابور</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid-5">
+          <div class="kpi-card highlight"><div>إجمالي اليوم</div><div id="qKpiTotal" class="kpi-val">0</div></div>
+          <div class="kpi-card"><div>في الانتظار</div><div id="qKpiWait" class="kpi-val">0</div></div>
+          <div class="kpi-card"><div>جاري الجلسة</div><div id="qKpiActive" class="kpi-val">0</div></div>
+          <div class="kpi-card"><div>تم الانتهاء</div><div id="qKpiDone" class="kpi-val">0</div></div>
+          <div class="kpi-card"><div>ملغي</div><div id="qKpiCancel" class="kpi-val">0</div></div>
+        </div>
+
+        <div id="queueAddCard" class="card" hidden>
+          <div class="card-top"><h3>➕ إضافة مريض للطابور اليومي</h3></div>
+          <form id="queueAddForm" class="row">
+            <input id="qPatientId" type="text" list="patientsList" placeholder="اكتب اسم المريض واختاره" required style="width:200px;" />
+            <input id="qPackageId" type="text" placeholder="كود الباقة (اختياري)" style="width:180px;" />
+            <select id="qService" required>
+              <option value="جلسة علاج طبيعي">جلسة علاج طبيعي</option>
+              <option value="تقييم مبدئي">تقييم مبدئي</option>
+              <option value="جلسة إنديبا CT9">جلسة إنديبا CT9</option>
+              <option value="جلسة شوك ويف">جلسة شوك ويف</option>
+              <option value="جلسة أطفال وتأهيل">جلسة أطفال وتأهيل</option>
+              <option value="جلسة تكامل حسي">جلسة تكامل حسي</option>
+              <option value="جلسة ليمفيديما / تجميل علاجي">جلسة ليمفيديما / تجميل علاجي</option>
+            </select>
+            <select id="qDepartment" required>
+              <option value="كبار - عظام وأعصاب">كبار - عظام وأعصاب</option>
+              <option value="أطفال وتأهيل">أطفال وتأهيل</option>
+              <option value="تكامل حسي">تكامل حسي</option>
+              <option value="تجميل علاجي / ليمفيديما">تجميل علاجي / ليمفيديما</option>
+            </select>
+            <select id="qDoctor" style="min-width:170px;"><option value="">اختر الدكتور</option></select>
+            <button id="qAddBtn" type="submit">إضافة للطابور</button>
+          </form>
+          <div id="queueMsg" class="msg"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>📋 طابور الحالات بالترتيب</h3>
+            <div class="row">
+              <select id="qStatusFilter" style="height:36px;">
+                <option value="all">كل الحالات</option>
+                <option value="waiting">في الانتظار</option>
+                <option value="in_session">جاري الجلسة</option>
+                <option value="finished">تم الانتهاء</option>
+                <option value="cancelled">ملغي</option>
+              </select>
+              <button id="loadWorklistBtn" type="button" class="ghost sm" style="height:36px;">Worklist</button>
+            </div>
+          </div>
+          <div id="queueCardsBox" class="q-cards-grid"></div>
+          <pre id="worklistOutput" class="out-box" style="display:none;"></pre>
+        </div>
+
+        <div id="singlePayCard" class="card">
+          <div class="card-top"><h3>💳 سداد جلسة فردية</h3></div>
+          <form id="singlePayForm" class="row">
+            <input id="spSessionId" type="text" placeholder="كود الجلسة (SES-...)" required style="width:200px;" />
+            <input id="spAmount" type="number" min="0.01" max="1000000" step="0.01" placeholder="المبلغ" required style="width:120px;" />
+            <select id="spMethod"><option value="cash">نقدي</option><option value="instapay">إنستاباي (InstaPay)</option><option value="vodafone">فودافون كاش</option></select>
+            <button id="spPayBtn" type="submit">سداد الجلسة</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><h3>🗓️ سجل الجلسات</h3><div class="row"><input id="sesFilterDate" type="date" style="height:36px;" /><button id="loadSessionsBtn" type="button" class="secondary sm" style="height:36px;">تحديث الجلسات</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>المريض / الباقة</th><th>التاريخ</th><th>النوع</th><th data-finance-col="true">السعر</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="sessionsBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="patientsTab" class="tab-panel">
+        <div id="patientCreateCard" class="card">
+          <div class="card-top"><h3>👤 تسجيل مريض جديد</h3></div>
+          <form id="patientForm" class="row">
+            <input id="patName" type="text" placeholder="اسم المريض بالكامل" required style="min-width:200px; flex:1;" />
+            <input id="patPhone" type="text" placeholder="رقم الهاتف (01...)" style="width:160px;" />
+            <input id="patNoPhoneReason" type="text" placeholder="سبب عدم وجود هاتف" style="width:190px;" />
+            <input id="patDiagnosis" type="text" placeholder="التشخيص" style="min-width:160px; flex:1;" />
+            <label class="row"><input id="patConfirmDup" type="checkbox" style="height:auto;" /> تأكيد التكرار</label>
+            <button id="checkDupBtn" type="button" class="secondary">فحص التكرار</button>
+            <button id="createPatBtn" type="submit">حفظ المريض</button>
+          </form>
+          <pre id="dupOutput" class="out-box" style="display:none;"></pre>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><h3>📁 قائمة المرضى</h3><div class="row"><input id="patSearch" type="search" placeholder="بحث..." style="height:36px;" /><button id="loadPatientsBtn" type="button" class="secondary sm" style="height:36px;">تحديث</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>المريض</th><th>الهاتف</th><th>التشخيص</th><th>إجراء</th></tr></thead><tbody id="patientsBody"></tbody></table></div>
+        </div>
+
+        <div id="packageManageCard" class="card">
+          <div class="card-top"><h3>📦 إنشاء باقة وسداد دفعة</h3></div>
+          <form id="packageForm" class="row">
+            <input id="pkgPatientId" type="text" list="patientsList" placeholder="اسم المريض" required style="width:190px;" />
+            <select id="pkgType" required><option value="كبار - عظام وأعصاب">كبار - عظام وأعصاب</option><option value="أطفال وتأهيل">أطفال وتأهيل</option><option value="تكامل حسي">تكامل حسي</option></select>
+            <select id="pkgMode"><option value="fixed">سعر ثابت</option><option value="flexible">مرن</option></select>
+            <input id="pkgLimit" type="number" min="1" max="1000" value="12" required style="width:90px;" />
+            <input id="pkgPrice" type="number" min="0" max="1000000" step="0.01" placeholder="السعر" style="width:120px;" />
+            <select id="pkgDoctor"><option value="">اختر الدكتور</option></select>
+            <button id="createPkgBtn" type="submit">إنشاء الباقة</button>
+          </form>
+          <hr class="divider" />
+          <form id="pkgPayForm" class="row">
+            <input id="payPkgId" type="text" placeholder="كود الباقة (PKG-...)" required style="width:190px;" />
+            <input id="payAmount" type="number" min="0.01" max="1000000" step="0.01" placeholder="المبلغ" required style="width:120px;" />
+            <select id="payMethod"><option value="cash">نقدي</option><option value="instapay">إنستاباي (InstaPay)</option><option value="vodafone">فودافون كاش</option></select>
+            <input id="payDate" type="date" />
+            <button id="payPkgBtn" type="submit">ترحيل دفعة الباقة</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="treasuryTab" class="tab-panel">
+        <div class="kpi-grid-3">
+          <div class="kpi-card"><div>وارد اليوم</div><div id="sumIn" class="kpi-val in">0.00</div></div>
+          <div class="kpi-card"><div>مصروفات / عكس اليوم</div><div id="sumOut" class="kpi-val out">0.00</div></div>
+          <div class="kpi-card highlight"><div>صافي اليوم</div><div id="sumNet" class="kpi-val">0.00</div></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>💵 ترحيل حركة خزينة</h3></div>
+          <form id="postForm" class="row">
+            <select id="dirInput"><option value="in">وارد</option><option value="out">منصرف</option></select>
+            <select id="catInput"><option value="single_session">جلسة فردية</option><option value="assessment">تقييم</option><option value="supplies">مستلزمات</option><option value="expense">مصروف</option><option value="other">أخرى</option></select>
+            <select id="methodInput"><option value="cash">نقدي</option><option value="instapay">إنستاباي (InstaPay)</option><option value="vodafone">فودافون كاش</option></select>
+            <input id="dateInput" type="date" />
+            <input id="refInput" type="text" placeholder="CASH-..." style="width:150px;" />
+            <input id="patientInput" type="text" list="patientsList" placeholder="المريض" style="width:170px;" />
+            <input id="amountInput" type="number" step="0.01" min="0.01" max="1000000" value="100" required style="width:110px;" />
+            <input id="descInput" type="text" value="جلسة / إيراد" required style="flex:1; min-width:180px;" />
+            <button id="postBtn" type="submit">ترحيل</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>🧾 كشف حركات الخزينة</h3><div class="row"><input id="filterDate" type="date" style="height:36px;" /><button id="refreshBtn" type="button" class="secondary sm" style="height:36px;">تحديث</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الاتجاه</th><th>المبلغ</th><th>الوسيلة</th><th>التصنيف</th><th>الوصف</th><th>إجراء</th></tr></thead><tbody id="txBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="plansTab" class="tab-panel">
+        <div class="card"><h3>📋 التقارير والخطط</h3><button type="button" class="gold" onclick="window.open('report.html','_blank')">فتح شاشة التقييم والطباعة (17×23.5 سم)</button></div>
+      </section>
+
+      <section id="opsTab" class="tab-panel">
+        <div class="card"><h3>⚙️ عمليات إضافية (إدارة / مدير)</h3><div class="mono">تعديل الحدود والتأجيلات ومتابعات الحالات.</div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ملف المريض -->
+  <dialog id="patFile" class="bedaya-dialog" aria-labelledby="patFileTitle">
+    <div class="dlg-head">
+      <h3 id="patFileTitle" style="margin:0;">ملف المريض</h3>
+      <button type="button" id="closePatFile" class="ghost sm">✕</button>
+    </div>
+    <div class="dlg-body">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <div id="patFileName" style="font-size:18px; font-weight:900; color:var(--navy);">—</div>
+          <div id="patFileMeta" class="mono">—</div>
+        </div>
+        <div class="row">
+          <button type="button" id="patFileReportBtn" class="gold sm">📋 تقييم (report.html)</button>
+          <button type="button" id="patFileWaBtn" class="wa sm">💬 واتساب</button>
+        </div>
+      </div>
+      <div id="patFileReports"></div>
+    </div>
+  </dialog>
+
+  <!-- نافذة سير عمل الجلسة / شغل الدكتور / شغل التمريض -->
+  <dialog id="sessionModal" class="bedaya-dialog" aria-labelledby="sessionModalTitle">
+    <div class="dlg-head">
+      <h3 id="sessionModalTitle" style="margin:0;">⚡ سير عمل الجلسة</h3>
+      <div class="row">
+        <input id="wfQueueId" type="text" readonly placeholder="كود الحالة" style="width:170px; height:32px; background:#fff;" />
+        <button type="button" id="wfReadBtn" class="ghost sm">قراءة</button>
+        <button type="button" id="closeSessionModal" class="ghost sm">✕</button>
+      </div>
+    </div>
+    <div class="dlg-body">
+      <form id="wfPrepareForm" class="row" style="display:none;">
+        <select id="wfType" required>
+          <option value="regular">جلسة منتظمة</option>
+          <option value="assessment">تقييم مبدئي</option>
+          <option value="indiba">إنديبا (INDIBA)</option>
+          <option value="shockwave">موجات تصادمية (Shockwave)</option>
+          <option value="pediatric">تأهيل أطفال</option>
+          <option value="lymphedema">علاج الوذمة اللمفية</option>
+        </select>
+        <input id="wfPrice" type="number" min="0" max="1000000" step="0.01" value="150" required style="width:130px;" />
+        <input id="wfExtraItems" type="text" placeholder="بنود إضافية" style="flex:1; min-width:160px;" />
+        <button id="wfPrepareBtn" type="submit">1) تجهيز</button>
+        <div class="checks-grid" id="wfPresetItems">
+          <label class="check-chip"><input type="checkbox" value="تمارين علاجية" checked /> تمارين علاجية</label>
+          <label class="check-chip"><input type="checkbox" value="علاج يدوي" /> علاج يدوي</label>
+          <label class="check-chip"><input type="checkbox" value="إنديبا CT9" /> إنديبا CT9</label>
+          <label class="check-chip"><input type="checkbox" value="شوك ويف" /> شوك ويف</label>
+          <label class="check-chip"><input type="checkbox" value="ليزر ASTAR" /> ليزر ASTAR</label>
+          <label class="check-chip"><input type="checkbox" value="تكامل حسي / أطفال" /> تكامل حسي / أطفال</label>
+        </div>
+      </form>
+      <div class="row">
+        <button id="wfStartBtn" type="button" class="secondary" style="display:none;">2) بدء الجلسة</button>
+        <button id="wfRecordBtn" type="button" style="display:none;">4) تسجيل وإنهاء الجلسة</button>
+        <button id="wfReviewBtn" type="button" class="ghost" style="display:none;">5) اعتماد مراجعة</button>
+      </div>
+      <div id="wfItemsList"></div>
+      <div id="wfMsg" class="msg"></div>
+    </div>
+  </dialog>
+
+  <!-- نافذة متابعة وتسليم الحالة (VAS + صوت) -->
+  <dialog id="handoverModal" class="bedaya-dialog" aria-labelledby="handoverTitle">
+    <div class="dlg-head">
+      <h3 id="handoverTitle" style="margin:0;">📝 متابعة وتسليم الحالة</h3>
+      <button type="button" id="closeHandover" class="ghost sm">✕</button>
+    </div>
+    <div class="dlg-body">
+      <div id="handoverPatientLabel" style="font-weight:800; color:var(--navy);">—</div>
+      <div class="row">
+        <label>الاستجابة:
+          <select id="hoStatus">
+            <option value="تحسن ملحوظ">تحسن ملحوظ</option>
+            <option value="تحسن بسيط">تحسن بسيط</option>
+            <option value="مستقر">مستقر</option>
+            <option value="ألم متزايد">ألم متزايد</option>
+          </select>
+        </label>
+        <label>ألم VAS (0-10): <input id="hoVas" type="number" min="0" max="10" style="width:80px;" /></label>
+        <button type="button" id="hoVoiceBtn" class="ghost sm">🎤 صوت</button>
+      </div>
+      <textarea id="hoNote" rows="3" placeholder="رسالة التسليم للدكتور أو التمريض التالي..."></textarea>
+      <button type="button" id="hoSaveBtn">💾 حفظ المتابعة</button>
+    </div>
+  </dialog>
+
+  <!-- تنبيهات Realtime -->
+  <dialog id="rtAlertsDialog" class="bedaya-dialog" aria-labelledby="rtAlertsTitle">
+    <div class="dlg-head">
+      <h3 id="rtAlertsTitle" style="margin:0;">🔔 التنبيهات اللحظية</h3>
+      <div class="row">
+        <button type="button" id="clearAlertsBtn" class="ghost sm">تصفير</button>
+        <button type="button" id="closeAlertsDialog" class="ghost sm">✕</button>
+      </div>
+    </div>
+    <div class="dlg-body"><div id="rtAlertsList"><div class="mono">لا توجد تنبيهات بعد.</div></div></div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import {
+      supabase, signInStaff, signOutStaff, getStaffProfile, fetchStaffList,
+      postCash, fetchTransactions, fetchPatients, createPatient,
+      createPackage, payPackage, fetchWorklist, fetchQueue, addToQueue,
+      queueWorkflow, fetchSessions, recordSession, paySingleSession,
+      fetchMedicalReports, addSupportNote, newOperationId, getCairoDateString,
+    } from './bedayaApi.js';
+
+    const ROLE_AR = { manager: 'المدير', secretary: 'السكرتارية', doctor: 'طبيب', assist: 'مساعد', nursing: 'تمريض' };
+    const AR = {
+      waiting: 'في الانتظار', in_session: 'جاري الجلسة', finished: 'تم الانتهاء', done: 'تم الانتهاء',
+      cancelled: 'ملغي', active: 'نشطة', recorded: 'مسجلة', cash: 'نقدي',
+      instapay: 'إنستاباي (InstaPay)', vodafone: 'فودافون كاش',
+      regular: 'جلسة منتظمة', indiba: 'إنديبا (INDIBA)', shockwave: 'موجات تصادمية (Shockwave)',
+      pediatric: 'تأهيل أطفال', lymphedema: 'علاج الوذمة اللمفية',
+    };
+    const tr = (v) => AR[String(v ?? '').trim().toLowerCase()] || (String(v ?? '').trim() || '—');
+
+    const todayStr = getCairoDateString();
+    ['globalDate', 'dateInput', 'filterDate', 'payDate', 'qFilterDate', 'sesFilterDate'].forEach((id) => {
+      const el = document.getElementById(id); if (el) el.value = todayStr;
+    });
+
+    let cachedQueue = [], cachedRows = [], patientMap = new Map(), patientPhoneMap = new Map(), patientMetaMap = new Map();
+    let activeQueueSegment = 'all', currentUser = null, currentProfile = null, currentWorkflow = null;
+    let patFileReqSeq = 0, toastTimer = null, bedayaChannel = null, unreadAlerts = 0;
+    let currentPostOpId = newOperationId(), currentPkgPayOpId = newOperationId(), currentSinglePayOpId = newOperationId(), currentSessionOpId = newOperationId();
+    let activeHandoverQueue = null;
+
+    const escapeHtml = (v) => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+    const fmtMoney = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const showToast = (t) => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600); };
+
+    const getRole = () => (!currentProfile || currentProfile.active === false) ? '' : (currentProfile.role || '');
+    const isManager = () => getRole() === 'manager';
+    const isSecretary = () => getRole() === 'secretary';
+    const isAdminRole = () => isManager() || isSecretary();
+    const isDoctorRole = () => getRole() === 'doctor';
+    const isSupportRole = () => getRole() === 'assist' || getRole() === 'nursing';
+    const canCheckItems = () => isDoctorRole() || isSupportRole();
+    const canClinicalV94 = () => isManager() || isDoctorRole();
+
+    function applyRoleUI() {
+      const role = getRole(), loggedIn = Boolean(currentUser && role);
+      document.getElementById('loginScreen').classList.toggle('hidden-role', loggedIn);
+      document.getElementById('appShell').classList.toggle('hidden-role', !loggedIn);
+      if (!loggedIn) return;
+      const admin = isAdminRole(), doctor = isDoctorRole(), manager = isManager();
+      const tabs = { queueTab: true, patientsTab: admin || doctor, treasuryTab: admin, plansTab: admin || doctor, opsTab: admin };
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('hidden-role', !tabs[b.dataset.tab]));
+      const activeTab = document.querySelector('.tab-btn.active');
+      if (activeTab && activeTab.classList.contains('hidden-role')) {
+        const firstVisible = [...document.querySelectorAll('.tab-btn')].find((b) => !b.classList.contains('hidden-role'));
+        if (firstVisible) firstVisible.click();
+      }
+      document.querySelectorAll('[data-finance-col]').forEach((el) => el.classList.toggle('hidden-role', !admin));
+      ['pCashChip', 'patientCreateCard', 'packageManageCard', 'singlePayCard', 'toggleQueueAddBtn'].forEach((id) => {
+        const el = document.getElementById(id); if (el) el.classList.toggle('hidden-role', !admin);
+      });
+      document.getElementById('topV94Btn').classList.toggle('hidden-role', !canClinicalV94());
+      document.getElementById('wfPrepareForm').style.display = admin ? 'flex' : 'none';
+      document.getElementById('wfReviewBtn').style.display = manager ? 'inline-block' : 'none';
+      document.getElementById('wfStartBtn').style.display = doctor ? 'inline-block' : 'none';
+      document.getElementById('wfRecordBtn').style.display = doctor ? 'inline-block' : 'none';
+    }
+
+    function clearAllSessionUI() {
+      currentProfile = null; currentWorkflow = null; cachedQueue = []; cachedRows = [];
+      patientMap.clear(); patientPhoneMap.clear(); patientMetaMap.clear();
+      document.getElementById('patientsList').replaceChildren();
+      ['sumIn', 'sumOut', 'sumNet'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = '0.00'; });
+      const pCash = document.getElementById('pCash'); if (pCash) pCash.textContent = '0 ج';
+      ['patFile', 'sessionModal', 'handoverModal', 'rtAlertsDialog'].forEach((id) => { const d = document.getElementById(id); if (d?.open) d.close(); });
+      document.querySelectorAll('form').forEach((f) => { if (f.id !== 'loginForm') f.reset(); });
+      sessionStorage.clear();
+    }
+
+    function patDisplay(pid) {
+      const name = patientMap.get(pid), safeId = escapeHtml(pid || '');
+      return name
+        ? `<div class="pat-stack"><button type="button" class="pat-link" data-open-file="${safeId}">${escapeHtml(name)}</button><span class="mono">${safeId}</span></div>`
+        : `<div class="mono">${safeId || '—'}</div>`;
+    }
+
+    async function openPatientFile(patientId) {
+      const pid = String(patientId || '').trim(); if (!pid) return;
+      const seq = ++patFileReqSeq, dlg = document.getElementById('patFile'), meta = patientMetaMap.get(pid) || {};
+      document.getElementById('patFileName').textContent = patientMap.get(pid) || pid;
+      document.getElementById('patFileMeta').textContent = `كود: ${pid} | هاتف: ${meta.phone || '—'} | تشخيص: ${meta.diagnosis || '—'}`;
+      document.getElementById('patFileReportBtn').onclick = () => window.open(`report.html?patientId=${encodeURIComponent(pid)}`, '_blank');
+      document.getElementById('patFileWaBtn').onclick = () => {
+        const d = String(meta.phone || '').replace(/\D/g, '');
+        if (!d) return showToast('⚠️ لا يوجد رقم هاتف');
+        window.open(`https://wa.me/${d.startsWith('20') ? d : (d.startsWith('0') ? '2' + d : '20' + d)}`, '_blank');
+      };
+      if (!dlg.open) dlg.showModal();
+      const rows = await fetchMedicalReports({ patientId: pid, limit: 50 });
+      if (seq !== patFileReqSeq) return;
+      const filtered = (rows || []).filter((r) => String(r.patient_id || '') === pid);
+      document.getElementById('patFileReports').innerHTML = filtered.length
+        ? filtered.map((r) => `<div class="wf-item"><div><b>${escapeHtml(r.report_date || '')}</b> — ${escapeHtml(r.summary || 'تقرير')}</div><span class="badge badge-in">${escapeHtml(tr(r.status || 'recorded'))}</span></div>`).join('')
+        : '<div class="mono">لا توجد تقارير مسجلة لهذا المريض.</div>';
+    }
+
+    function renderQueueCards() {
+      const statusFilter = document.getElementById('qStatusFilter').value;
+      const isPed = (d) => /أطفال|تكامل حسي/i.test(d || '');
+      const segRows = cachedQueue.filter((q) => activeQueueSegment === 'peds' ? isPed(q.department) : activeQueueSegment === 'adults' ? !isPed(q.department) : true);
+      document.getElementById('qKpiTotal').textContent = segRows.length;
+      document.getElementById('qKpiWait').textContent = segRows.filter((q) => q.state === 'waiting').length;
+      document.getElementById('qKpiActive').textContent = segRows.filter((q) => q.state === 'in_session').length;
+      document.getElementById('qKpiDone').textContent = segRows.filter((q) => q.state === 'finished' || q.state === 'done').length;
+      document.getElementById('qKpiCancel').textContent = segRows.filter((q) => q.state === 'cancelled').length;
+
+      document.getElementById('pTotal').textContent = cachedQueue.length;
+      document.getElementById('pDone').textContent = cachedQueue.filter((q) => q.state === 'finished' || q.state === 'done').length;
+      document.getElementById('pWait').textContent = cachedQueue.filter((q) => q.state === 'waiting').length;
+      document.getElementById('pActive').textContent = cachedQueue.filter((q) => q.state === 'in_session').length;
+      document.getElementById('pCancel').textContent = cachedQueue.filter((q) => q.state === 'cancelled').length;
+
+      const filtered = segRows.filter((q) => statusFilter === 'all' || q.state === statusFilter);
+      const box = document.getElementById('queueCardsBox');
+      if (!filtered.length) { box.innerHTML = '<div class="mono" style="text-align:center; padding:20px;">لا توجد حالات</div>'; return; }
+
+      const admin = isAdminRole(), doctor = isDoctorRole(), support = isSupportRole(), manager = isManager();
+      box.innerHTML = filtered.map((q) => {
+        const name = patientMap.get(q.patient_id) || q.patient_id || 'مريض';
+        const pkgWarn = (admin && q.package_id && q.state === 'waiting') ? '<div class="q-warn-banner">⚠️ راجع ربط الجلسة بالباكدج (' + escapeHtml(q.package_id) + ')</div>' : '';
+        const btns = [];
+        if (doctor || manager) btns.push(`<button type="button" class="secondary sm" data-wf-open="${escapeHtml(q.id)}" data-wf-mode="doctor">⚡ شغل الدكتور</button>`);
+        if (support || manager) btns.push(`<button type="button" class="gold sm" data-wf-open="${escapeHtml(q.id)}" data-wf-mode="assist">👩‍⚕️ شغل التمريض</button>`);
+        btns.push(`<button type="button" class="ghost sm" data-open-file="${escapeHtml(q.patient_id)}">📂 الملف والخطة</button>`);
+        if (canClinicalV94()) btns.push(`<button type="button" class="gold sm" onclick="window.open('report.html?patientId=${encodeURIComponent(q.patient_id)}','_blank')">📋 تقييم / ريبورت</button>`);
+        btns.push(`<button type="button" class="secondary sm" data-ho-open="${escapeHtml(q.id)}">📝 متابعة / تسليم</button>`);
+        if (admin) btns.push(`<button type="button" class="sm" data-pay-pkg="${escapeHtml(q.package_id || '')}">💳 دفعة الباكدج</button>`);
+
+        return `
+          <div class="q-card st-${escapeHtml(q.state || 'waiting')}">
+            <div class="q-card-head">
+              <div class="q-card-title">
+                <span class="q-num">${escapeHtml(q.queue_number ?? '-')}</span>
+                <button type="button" class="pat-link" data-open-file="${escapeHtml(q.patient_id)}">${escapeHtml(name)}</button>
+                <span class="badge badge-blue">${escapeHtml(tr(q.state))}</span>
+              </div>
+              <span class="mono">${escapeHtml(q.id)}</span>
+            </div>
+            ${pkgWarn}
+            <div class="q-meta-row">
+              <span class="badge badge-rev">${escapeHtml(q.service || 'جلسة')}</span>
+              <span class="mono">${escapeHtml(q.department || '—')}</span>
+            </div>
+            <div class="q-plan-box"><b>خطة الجلسة:</b> <span class="mono">${escapeHtml(q.service || 'لم تُحدَّد بعد')}</span></div>
+            <div class="q-card-actions">${btns.join('')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function readWorkflowModal(queueId) {
+      document.getElementById('wfQueueId').value = queueId;
+      const dlg = document.getElementById('sessionModal'); if (!dlg.open) dlg.showModal();
+      currentWorkflow = await queueWorkflow({ queueId, action: 'read', payload: {} });
+      const items = currentWorkflow?.items || [], allow = canCheckItems();
+      document.getElementById('wfItemsList').innerHTML = items.length
+        ? items.map((it, idx) => {
+            const done = Boolean(it.performed_by && it.performed_at);
+            const btn = allow ? `<button type="button" class="${done ? 'ghost' : 'secondary'} sm" data-wf-toggle="${done ? 'uncheck' : 'check'}" data-index="${idx}">${done ? 'إلغاء' : 'تأشير'}</button>` : '';
+            return `<div class="wf-item"><div><b>${idx + 1}. ${escapeHtml(it.item)}</b> <span class="badge ${done ? 'badge-in' : 'badge-rev'}">${done ? 'تم التنفيذ' : 'قيد الانتظار'}</span></div>${btn}</div>`;
+          }).join('')
+        : '<div class="mono">لا توجد بنود مجهزة بعد.</div>';
+    }
+
+    async function loadPatients() {
+      if (!currentUser || (!isAdminRole() && !isDoctorRole())) return;
+      const rows = await fetchPatients({ search: document.getElementById('patSearch').value, limit: 200 });
+      rows.forEach((p) => { if (p.id && p.full_name) patientMap.set(p.id, p.full_name); if (p.id && p.phone) patientPhoneMap.set(p.id, p.phone); if (p.id) patientMetaMap.set(p.id, p); });
+      document.getElementById('patientsList').replaceChildren(...[...patientMap.entries()].map(([id, name]) => new Option(name, id)));
+      document.getElementById('patientsBody').innerHTML = rows.length ? rows.map((p) => `
+        <tr><td>${patDisplay(p.id)}</td><td>${escapeHtml(p.phone || p.no_phone_reason || '—')}</td><td>${escapeHtml(p.diagnosis || '—')}</td><td><button type="button" class="sm" data-open-file="${escapeHtml(p.id)}">فتح الملف</button></td></tr>
+      `).join('') : '<tr><td colspan="4" style="text-align:center;">لا يوجد مرضى</td></tr>';
+    }
+
+    async function loadQueue() { if (!currentUser) return; cachedQueue = await fetchQueue({ date: document.getElementById('qFilterDate').value || todayStr, limit: 150 }); renderQueueCards(); }
+
+    async function loadSessions() {
+      if (!currentUser) return;
+      const rows = await fetchSessions({ date: document.getElementById('sesFilterDate').value || todayStr, limit: 100 });
+      const admin = isAdminRole(), canEval = canClinicalV94();
+      document.getElementById('sessionsBody').innerHTML = rows.length ? rows.map((s) => `
+        <tr><td>${patDisplay(s.patient_id)}<div class="mono">${escapeHtml(s.id)}</div></td><td>${escapeHtml(s.visit_date || '—')}</td><td>${escapeHtml(s.session_type || '—')}</td><td data-finance-col="true"><b>${s.price != null ? fmtMoney(s.price) : '—'}</b></td><td><span class="badge badge-in">${escapeHtml(tr(s.status))}</span></td><td>${canEval ? `<button type="button" class="gold sm" onclick="window.open('report.html?patientId=${encodeURIComponent(s.patient_id)}&sessionId=${encodeURIComponent(s.id)}','_blank')">تقييم</button>` : '—'}</td></tr>
+      `).join('') : '<tr><td colspan="6" style="text-align:center;">لا توجد جلسات</td></tr>';
+      document.querySelectorAll('[data-finance-col]').forEach((el) => el.classList.toggle('hidden-role', !admin));
+    }
+
+    async function loadLedger() {
+      if (!currentUser || !isAdminRole()) return;
+      const d = document.getElementById('filterDate').value || todayStr;
+      cachedRows = await fetchTransactions({ dateFrom: d, dateTo: d, limit: 200 });
+      const sumIn = cachedRows.filter((r) => r.direction === 'in').reduce((s, r) => s + Number(r.amount || 0), 0);
+      const sumOut = cachedRows.filter((r) => r.direction === 'out').reduce((s, r) => s + Number(r.amount || 0), 0);
+      const net = sumIn - sumOut;
+      document.getElementById('sumIn').textContent = fmtMoney(sumIn); document.getElementById('sumOut').textContent = fmtMoney(sumOut);
+      document.getElementById('sumNet').textContent = fmtMoney(net); document.getElementById('pCash').textContent = `${fmtMoney(net)} ج`;
+      document.getElementById('txBody').innerHTML = cachedRows.length ? cachedRows.map((r) => `
+        <tr><td>${escapeHtml(r.booked_on)}</td><td><span class="badge ${r.direction === 'in' ? 'badge-in' : 'badge-out'}">${r.direction === 'in' ? 'وارد' : 'منصرف'}</span></td><td><b>${fmtMoney(r.amount)}</b></td><td>${escapeHtml(tr(r.method))}</td><td>${escapeHtml(r.category || '')}</td><td>${escapeHtml(r.description || '')}</td><td>—</td></tr>
+      `).join('') : '<tr><td colspan="7" style="text-align:center;">لا توجد حركات</td></tr>';
+    }
+
+    async function loadDoctors() {
+      try {
+        const staff = await fetchStaffList(), docs = staff.filter((s) => s.role === 'doctor');
+        const opts = '<option value="">اختر الدكتور</option>' + (docs.length ? docs : staff).map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.display_name || s.id)}</option>`).join('');
+        ['pkgDoctor', 'qDoctor'].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
+      } catch (_) {}
+    }
+
+    function setupRealtime() {
+      if (bedayaChannel) { supabase.removeChannel(bedayaChannel); bedayaChannel = null; }
+      if (!currentUser) return;
+      bedayaChannel = supabase.channel('bedaya-live-v13-1')
+        .on('postgres_changes', { event: '*', schema: 'bedaya', table: 'queue' }, async (p) => {
+          unreadAlerts += 1; const b = document.getElementById('rtBellBadge'); if (b) { b.textContent = String(unreadAlerts); b.classList.remove('hidden-role'); }
+          showToast(`🔔 تحديث الطابور #${p.new?.queue_number || ''}`); await loadQueue();
+        }).subscribe();
+    }
+
+    async function syncSession() {
+      const { data: { session } } = await supabase.auth.getSession();
+      currentUser = session?.user || null;
+      if (!currentUser) { clearAllSessionUI(); applyRoleUI(); return; }
+      currentProfile = await getStaffProfile(currentUser.id);
+      if (!currentProfile || currentProfile.active === false) { clearAllSessionUI(); applyRoleUI(); return; }
+      document.getElementById('staffNameLabel').textContent = currentProfile.display_name || currentUser.email;
+      document.getElementById('staffRoleBadge').textContent = ROLE_AR[currentProfile.role] || currentProfile.role;
+      applyRoleUI();
+      await loadPatients();
+      await Promise.all([loadQueue(), loadSessions(), isAdminRole() ? loadLedger() : Promise.resolve(), loadDoctors()]);
+      setupRealtime();
+    }
+
+    // Events
+    document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach((x) => x.classList.toggle('active', x === b));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === b.dataset.tab));
+    }));
+    document.querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => {
+      activeQueueSegment = b.dataset.qSeg; document.querySelectorAll('.seg-btn').forEach((x) => x.classList.toggle('active', x === b)); renderQueueCards();
+    }));
+    document.getElementById('toggleQueueAddBtn').addEventListener('click', () => { const c = document.getElementById('queueAddCard'); c.hidden = !c.hidden; });
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await signInStaff(document.getElementById('emailInput').value.trim(), document.getElementById('passwordInput').value);
+      document.getElementById('passwordInput').value = ''; await syncSession();
+    });
+    document.getElementById('logoutBtn').addEventListener('click', async () => { await signOutStaff(); clearAllSessionUI(); await syncSession(); });
+    document.getElementById('globalRefreshBtn').addEventListener('click', async () => { await loadPatients(); await Promise.all([loadQueue(), loadSessions(), isAdminRole() ? loadLedger() : Promise.resolve()]); showToast('✅ تم التحديث'); });
+    document.getElementById('rtBellBtn').addEventListener('click', () => { const d = document.getElementById('rtAlertsDialog'); if (!d.open) d.showModal(); });
+    document.getElementById('closeAlertsDialog').addEventListener('click', () => document.getElementById('rtAlertsDialog').close());
+    document.getElementById('clearAlertsBtn').addEventListener('click', () => { unreadAlerts = 0; const b = document.getElementById('rtBellBadge'); if (b) b.classList.add('hidden-role'); document.getElementById('rtAlertsList').innerHTML = '<div class="mono">تم التصفير.</div>'; });
+
+    document.addEventListener('click', (e) => {
+      const f = e.target.closest('[data-open-file]'); if (f) return openPatientFile(f.dataset.openFile);
+      const w = e.target.closest('[data-wf-open]'); if (w) return readWorkflowModal(w.dataset.wfOpen);
+      const h = e.target.closest('[data-ho-open]');
+      if (h) {
+        activeHandoverQueue = cachedQueue.find((x) => String(x.id) === h.dataset.hoOpen) || null;
+        document.getElementById('handoverPatientLabel').textContent = patientMap.get(activeHandoverQueue?.patient_id) || h.dataset.hoOpen;
+        document.getElementById('handoverModal').showModal();
+      }
+      const p = e.target.closest('[data-pay-pkg]');
+      if (p) { document.getElementById('payPkgId').value = p.dataset.payPkg || ''; document.querySelector('[data-tab="patientsTab"]').click(); document.getElementById('payAmount').focus(); }
+    });
+    ['patFile', 'sessionModal', 'handoverModal', 'rtAlertsDialog'].forEach((id) => { const d = document.getElementById(id); d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); });
+    document.getElementById('closePatFile').addEventListener('click', () => document.getElementById('patFile').close());
+    document.getElementById('closeSessionModal').addEventListener('click', () => document.getElementById('sessionModal').close());
+    document.getElementById('closeHandover').addEventListener('click', () => document.getElementById('handoverModal').close());
+
+    document.getElementById('hoSaveBtn').addEventListener('click', async () => {
+      if (!activeHandoverQueue) return;
+      await addSupportNote({
+        queueId: activeHandoverQueue.id,
+        sessionId: activeHandoverQueue.id,
+        details: { status: document.getElementById('hoStatus').value, vas: document.getElementById('hoVas').value, note: document.getElementById('hoNote').value.trim() },
+      });
+      document.getElementById('handoverModal').close();
+      showToast('✅ تم حفظ المتابعة');
+    });
+
+    document.getElementById('pkgPayForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pkgId = document.getElementById('payPkgId').value.trim(), amt = document.getElementById('payAmount').value, method = document.getElementById('payMethod').value;
+      if (!confirm(`تأكيد سداد دفعة باقة\nالباقة: ${pkgId}\nالمبلغ: ${amt} ج\nالطريقة: ${tr(method)}`)) return;
+      await payPackage({ op: currentPkgPayOpId, packageId: pkgId, amount: amt, method, date: document.getElementById('payDate').value, actorRole: currentProfile?.role || null });
+      currentPkgPayOpId = newOperationId(); document.getElementById('payAmount').value = ''; showToast('✅ تم السداد'); await loadLedger();
+    });
+    document.getElementById('singlePayForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const sid = document.getElementById('spSessionId').value.trim(), amt = document.getElementById('spAmount').value, method = document.getElementById('spMethod').value;
+      if (!confirm(`تأكيد سداد جلسة فردية\nالجلسة: ${sid}\nالمبلغ: ${amt} ج\nالطريقة: ${tr(method)}`)) return;
+      await paySingleSession({ op: currentSinglePayOpId, sessionId: sid, amount: amt, method });
+      currentSinglePayOpId = newOperationId(); document.getElementById('spAmount').value = ''; showToast('✅ تم السداد'); await Promise.all([loadSessions(), loadLedger()]);
+    });
+    document.getElementById('postForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); const amt = document.getElementById('amountInput').value;
+      if (!confirm(`تأكيد ترحيل حركة خزينة بمبلغ ${amt} ج؟`)) return;
+      await postCash({ op: currentPostOpId, ref: document.getElementById('refInput').value.trim() || null, patientId: document.getElementById('patientInput').value.trim() || null, direction: document.getElementById('dirInput').value, category: document.getElementById('catInput').value, method: document.getElementById('methodInput').value, date: document.getElementById('dateInput').value, amount: amt, description: document.getElementById('descInput').value.trim(), actorRole: currentProfile?.role || null });
+      currentPostOpId = newOperationId(); showToast('✅ تم الترحيل'); await loadLedger();
+    });
+    document.getElementById('patientForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await createPatient({ name: document.getElementById('patName').value, phone: document.getElementById('patPhone').value, noPhoneReason: document.getElementById('patNoPhoneReason').value, diagnosis: document.getElementById('patDiagnosis').value, confirmDuplicate: document.getElementById('patConfirmDup').checked });
+      showToast(`✅ تم تسجيل المريض (${res.id})`); await loadPatients();
+    });
+    document.getElementById('packageForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); const mode = document.getElementById('pkgMode').value;
+      const res = await createPackage({ patientId: document.getElementById('pkgPatientId').value, type: document.getElementById('pkgType').value, mode, limit: document.getElementById('pkgLimit').value, price: mode === 'fixed' ? document.getElementById('pkgPrice').value : null, doctorId: document.getElementById('pkgDoctor').value || null });
+      document.getElementById('payPkgId').value = res.id; showToast(`✅ تم إنشاء الباقة (${res.id})`);
+    });
+    document.getElementById('queueAddForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await addToQueue({ patientId: document.getElementById('qPatientId').value, packageId: document.getElementById('qPackageId').value, service: document.getElementById('qService').value, department: document.getElementById('qDepartment').value, doctorId: document.getElementById('qDoctor').value || null });
+      showToast(`✅ تمت الإضافة للطابور (${res.id})`); await loadQueue();
+    });
+
+    document.getElementById('loadQueueBtn').addEventListener('click', loadQueue);
+    document.getElementById('loadSessionsBtn').addEventListener('click', loadSessions);
+    document.getElementById('loadPatientsBtn').addEventListener('click', loadPatients);
+    document.getElementById('refreshBtn').addEventListener('click', loadLedger);
+    document.getElementById('qStatusFilter').addEventListener('change', renderQueueCards);
+    document.getElementById('qFilterDate').addEventListener('change', loadQueue);
+    document.getElementById('sesFilterDate').addEventListener('change', loadSessions);
+    document.getElementById('filterDate').addEventListener('change', loadLedger);
+    document.getElementById('loadWorklistBtn').addEventListener('click', async () => { const b = document.getElementById('worklistOutput'); b.style.display = 'block'; b.textContent = JSON.stringify(await fetchWorklist(), null, 2); });
+
+    syncSession();
+  </script>
+</body>
+</html>
